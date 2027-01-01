@@ -1,30 +1,10 @@
 import { Link } from 'react-router'
 import { organization } from '../data/organization'
-import { repos, type Repo } from '../data/repos'
+import { repos } from '../data/repos'
 import SafeImage from './SafeImage'
 
-function ProjectIndexLink({ repo }: { repo: Repo }) {
-  const content = (
-    <>
-      <span className="project-index-name">{repo.name}</span>
-      <span className="project-index-language">{repo.language}</span>
-      <span className="project-index-arrow" aria-hidden="true">{repo.detailsPath ? '→' : '↗'}</span>
-    </>
-  )
-
-  if (repo.detailsPath) {
-    return <Link to={repo.detailsPath}>{content}</Link>
-  }
-
-  return (
-    <a href={repo.url} target="_blank" rel="noopener noreferrer">
-      {content}
-    </a>
-  )
-}
-
 export default function OrganizationOverview() {
-  const { hero, principles, featuredProject } = organization
+  const { hero, featuredProject } = organization
   const featuredRepo = repos.find((repo) => repo.name === featuredProject.repoName)
   const featuredPath = featuredRepo?.detailsPath
 
@@ -95,39 +75,11 @@ export default function OrganizationOverview() {
               </span>
             </Link>
           )}
-          <ul className="project-index-list project-index-list-compact">
-            {repos.map((repo) => (
-              <li key={repo.name}>
-                <ProjectIndexLink repo={repo} />
-              </li>
-            ))}
-          </ul>
           <p className="project-index-footer">
             <span className="status-dot" aria-hidden="true" />
             Public repository index
           </p>
         </aside>
-      </div>
-      <div className="container principles-section">
-        <div className="section-heading-row principles-heading">
-          <div>
-            <p className="overview-tag">{principles.eyebrow}</p>
-            <h2 id="values-title" className="section-title">{principles.title}</h2>
-          </div>
-          <p className="principles-note">{principles.note}</p>
-        </div>
-        <ul className="values-grid" aria-labelledby="values-title">
-          {principles.values.map((value, index) => (
-            <li key={value.name}>
-              <div className="value-card-top">
-                <span className="value-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="value-mark" aria-hidden="true">✓</span>
-              </div>
-              <h3>{value.name}</h3>
-              <p>{value.description}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

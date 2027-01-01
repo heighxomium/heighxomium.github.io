@@ -8,13 +8,6 @@ export const organization = {
     image: 'repo-001/carousel/home.jpg',
     imageAlt: 'MLBB Plus home screen showing the app overview',
   },
-  cta: {
-    eyebrow: 'Start exploring',
-    title: 'Find your next open source project.',
-    description: 'Browse the organization’s public projects and open their showcases or source repositories.',
-    primaryAction: 'Browse repositories',
-    secondaryAction: 'GitHub organization',
-  },
   hero: {
     eyebrow: 'Organization overview',
     title: 'Open source.',
