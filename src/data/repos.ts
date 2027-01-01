@@ -1,4 +1,5 @@
 import { repo001Meta } from './repo001'
+import { repoCdnMeta } from './repoCdn'
 
 export interface Repo {
   name: string
@@ -19,5 +20,13 @@ export const repos: Repo[] = [
     topics: ['android', 'jetpack-compose', 'gradle'],
     featured: true,
     detailsPath: repo001Meta.detailsPath,
+  },
+  {
+    name: repoCdnMeta.name,
+    description: repoCdnMeta.description,
+    url: repoCdnMeta.url,
+    language: 'Markdown / JSON',
+    topics: ['releases', 'agent-skills', 'ci-cd', 'android'],
+    detailsPath: repoCdnMeta.detailsPath,
   },
 ]

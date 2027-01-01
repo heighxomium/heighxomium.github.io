@@ -11,6 +11,7 @@ const server = await createServer({
 })
 
 const { repo001Meta, repo001Heroes, repo001Items, guideLanes } = await server.ssrLoadModule('/src/data/repo001.ts')
+const { repoCdnMeta, repoCdnSkills, repoCdnCategories } = await server.ssrLoadModule('/src/data/repoCdn.ts')
 const { repos } = await server.ssrLoadModule('/src/data/repos.ts')
 const { getSafeImageSource } = await server.ssrLoadModule('/src/utils/image.ts')
 const { default: App } = await server.ssrLoadModule('/src/App.tsx')
@@ -29,6 +30,18 @@ test('repository metadata has one source for routes and showcase values', () => 
   assert.match(repo001Meta.patch.version, /^\d+\.\d+\.\d+$/)
 })
 
+test('repo.cdn metadata covers the complete skill library and route', () => {
+  const repo = repos.find((item) => item.name === repoCdnMeta.name)
+  assert.equal(repo?.detailsPath, repoCdnMeta.detailsPath)
+  assert.equal(repoCdnMeta.skillCount, repoCdnSkills.length)
+  assert.equal(repoCdnSkills.length, 48)
+  assert.equal(new Set(repoCdnSkills.map((skill) => skill.slug)).size, repoCdnSkills.length)
+  for (const skill of repoCdnSkills) {
+    assert.ok(repoCdnCategories.includes(skill.category))
+  }
+  assert.equal(repoCdnMeta.release.fallbackSourceCount, 0)
+})
+
 test('image fallback preserves valid sources and creates a fallback on failure', () => {
   const source = 'repo-001/heroes/miya.webp'
   assert.equal(getSafeImageSource(source, false, 'Miya'), source)
@@ -44,6 +57,23 @@ test('home route renders the organization overview and repository showcase', () 
   assert.match(html, /Organization overview/)
   assert.match(html, /Repository showcase/)
   assert.match(html, /repo\.001/)
+  assert.match(html, /repo\.cdn/)
+})
+
+test('repo.cdn route renders release structure and the searchable skill library', () => {
+  const html = renderToString(
+    React.createElement(
+      MemoryRouter,
+      { initialEntries: [repoCdnMeta.detailsPath] },
+      React.createElement(App),
+    ),
+  )
+  assert.match(html, /repo\.cdn/)
+  assert.match(html, /Full repository structure/)
+  assert.match(html, /Release distribution/)
+  assert.match(html, /Search skills/)
+  assert.ok(html.includes(String(repoCdnMeta.skillCount)))
+  assert.match(html, /agent-editing-discipline/)
 })
 
 test('repo.001 route renders the showcase and uses shared metadata', () => {
