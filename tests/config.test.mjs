@@ -31,3 +31,24 @@ test('repository discovery retains filtering, keyboard navigation, and reduced-m
   assert.match(showcase, /aria-keyshortcuts="ArrowLeft ArrowRight Home End"/)
   assert.match(showcase, /prefers-reduced-motion: reduce/)
 })
+
+test('custom controls and sections use Velora or shadcn primitives', () => {
+  const customFiles = [
+    'src/components/RepoShowcase.tsx',
+    'src/components/CdnSkills.tsx',
+    'src/components/GuideWidget.tsx',
+    'src/components/AppPreview.tsx',
+    'src/components/SiteFooter.tsx',
+    'src/components/Faq.tsx',
+  ]
+  for (const file of customFiles) {
+    assert.doesNotMatch(read(file), /<(?:button|input|select|footer)\b/, file)
+  }
+  assert.match(read('src/components/RepoShowcase.tsx'), /Input/)
+  assert.match(read('src/components/RepoShowcase.tsx'), /Button/)
+  assert.match(read('src/components/CdnSkills.tsx'), /SpotlightCard/)
+  assert.match(read('src/components/GuideWidget.tsx'), /Select/)
+  assert.match(read('src/components/SiteFooter.tsx'), /FooterColumns/)
+  assert.match(read('src/components/Faq.tsx'), /FaqAccordion/)
+  assert.match(read('src/components/RepositoryHero.tsx'), /SpotlightCard/)
+})

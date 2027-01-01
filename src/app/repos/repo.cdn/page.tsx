@@ -4,6 +4,7 @@ import { repoCdnMeta } from '@/data/repoCdn'
 import { repoCdnContent } from '@/data/repoCdnContent'
 import { RepositoryHero } from '@/components/RepositoryHero'
 import { BrowserMockup } from '@/components/velora/browser-mockup'
+import { SpotlightCard } from '@/components/velora/spotlight-card'
 import { CdnSkills } from '@/components/CdnSkills'
 import { Faq } from '@/components/Faq'
 import { CtaBand } from '@/components/CtaBand'
@@ -63,7 +64,13 @@ export default function RepoCdnPage() {
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{releaseCopy.title}</h2>
           <p className="mt-4 max-w-2xl text-muted-foreground">{releaseCopy.subtitle}</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {releaseCards.map((card) => <article key={card.label} className="rounded-2xl border bg-card p-5 shadow-sm"><span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{card.label}</span><strong className="mt-3 block break-words text-lg tracking-tight">{card.value}</strong><p className="mt-3 text-xs leading-relaxed text-muted-foreground">{card.detail}</p></article>)}
+            {releaseCards.map((card) => (
+              <SpotlightCard key={card.label} className="p-5">
+                <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{card.label}</span>
+                <strong className="mt-3 block break-words text-lg tracking-tight">{card.value}</strong>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{card.detail}</p>
+              </SpotlightCard>
+            ))}
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Release flow">
             {releaseCopy.steps.map((step, index) => <div key={step} className="rounded-xl border bg-card/70 p-4"><span className="text-xs font-semibold text-primary">{String(index + 1).padStart(2, '0')}</span><p className="mt-2 text-sm text-muted-foreground">{step}</p></div>)}

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { AuroraBackground } from '@/components/velora/aurora-background'
 import { BlurFade } from '@/components/velora/blur-fade'
 import { GridPattern } from '@/components/velora/grid-pattern'
+import { SpotlightCard } from '@/components/velora/spotlight-card'
 
 interface RepositoryHeroProps {
   eyebrow: string
@@ -39,10 +40,10 @@ export function RepositoryHero({ eyebrow, title, description, url, stats, second
           </BlurFade>
           <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="rounded-xl border bg-card/70 p-4 backdrop-blur">
+              <SpotlightCard key={stat.label} className="rounded-xl p-4 backdrop-blur">
                 <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{stat.label}</dt>
                 <dd className="mt-1 text-xl font-semibold tracking-tight">{stat.value}</dd>
-              </div>
+              </SpotlightCard>
             ))}
           </dl>
         </div>

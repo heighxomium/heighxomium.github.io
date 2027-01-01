@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { previewTabs, repo001Meta, type PreviewTab } from '@/data/repo001'
 import { IphoneMockup } from '@/components/velora/iphone-mockup'
+import { Button } from '@/components/ui/button'
 import SafeImage from '@/components/SafeImage'
 
 const previewImages: Record<PreviewTab, string> = {
@@ -31,7 +32,7 @@ export function AppPreview() {
           </div>
           <div className="grid grid-cols-5 border-t bg-card" role="group" aria-label="Preview app sections">
             {previewTabs.map((tab) => (
-              <button key={tab.id} type="button" aria-pressed={activeTab === tab.id} onClick={() => setActiveTab(tab.id)} className={`min-h-12 px-1 text-[10px] leading-tight ${activeTab === tab.id ? 'bg-primary/10 text-primary shadow-[inset_0_2px_0_var(--primary)]' : 'text-muted-foreground'}`}>{tab.label}</button>
+              <Button key={tab.id} type="button" variant={activeTab === tab.id ? 'default' : 'ghost'} size="sm" aria-pressed={activeTab === tab.id} onClick={() => setActiveTab(tab.id)} className="min-h-12 rounded-none px-1 text-[10px] leading-tight">{tab.label}</Button>
             ))}
           </div>
         </div>

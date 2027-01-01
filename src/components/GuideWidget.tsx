@@ -3,6 +3,9 @@
 import { useState } from 'react'
 import { guideLanes } from '@/data/repo001'
 import { repo001Content } from '@/data/repo001Content'
+import { Button } from '@/components/ui/button'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { SpotlightCard } from '@/components/velora/spotlight-card'
 import SafeImage from '@/components/SafeImage'
 
 type GuideMode = 'full' | 'simplified' | 'mini'
@@ -19,22 +22,26 @@ export function GuideWidget() {
   const guide = repo001Content.guide
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-sm">
+    <SpotlightCard className="p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <label className="grid gap-2 text-sm font-medium">Role
-          <select value={selectedRole} onChange={(event) => setSelectedRole(event.target.value)} className="h-11 rounded-xl border border-input bg-background px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            {guideLanes.map((lane) => <option key={lane.id}>{lane.name}</option>)}
-          </select>
-        </label>
+        <div className="grid gap-2 text-sm font-medium">
+          <label htmlFor="guide-role">Role</label>
+          <Select value={selectedRole} onValueChange={setSelectedRole}>
+            <SelectTrigger id="guide-role" className="h-11 w-full rounded-xl sm:w-48"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {guideLanes.map((lane) => <SelectItem key={lane.id} value={lane.name}>{lane.name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Guide display mode">
-          {modes.map((item) => <button key={item.id} type="button" aria-pressed={mode === item.id} onClick={() => setMode(item.id)} className={`min-h-10 rounded-full border px-4 text-sm ${mode === item.id ? 'border-primary bg-primary/10 text-primary' : 'text-muted-foreground'}`}>{item.label}</button>)}
+          {modes.map((item) => <Button key={item.id} type="button" variant={mode === item.id ? 'default' : 'outline'} size="sm" aria-pressed={mode === item.id} onClick={() => setMode(item.id)} className="min-h-10 rounded-full px-4">{item.label}</Button>)}
         </div>
       </div>
       {mode === 'mini' ? (
         <div className="mt-6 rounded-2xl bg-muted/60 p-5 text-center">
           <span className="mx-auto grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">◆</span>
           <p className="mt-3 font-semibold">{selectedRole} guide</p>
-          <div className="mt-4 flex justify-center gap-3">{guideLanes.map((lane) => <span key={lane.id} className="rounded-lg bg-card px-3 py-2 text-xs">{lane.name} · {lane.cooldown}</span>)}</div>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">{guideLanes.map((lane) => <span key={lane.id} className="rounded-lg bg-card px-3 py-2 text-xs">{lane.name} · {lane.cooldown}</span>)}</div>
         </div>
       ) : (
         <div className="mt-6 rounded-2xl border bg-background p-5">
@@ -48,6 +55,6 @@ export function GuideWidget() {
         </div>
       )}
       <p className="mt-4 text-xs text-muted-foreground">{guide.note}</p>
-    </div>
+    </SpotlightCard>
   )
 }
