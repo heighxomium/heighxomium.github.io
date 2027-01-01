@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import AppPreview from '../components/repo001/AppPreview'
+import DetailDisclosure from '../components/DetailDisclosure'
 import GuideWidget from '../components/repo001/GuideWidget'
 import ImageCarousel from '../components/repo001/ImageCarousel'
 import SafeImage from '../components/SafeImage'
@@ -11,6 +12,21 @@ import '../repo001.css'
 import '../carousel.css'
 
 const sections = repo001Content.sections
+const faqs = [
+  { question: 'What is MLBB Plus?', answer: repo001Meta.description },
+  {
+    question: 'Is MLBB Plus affiliated with Moonton?',
+    answer: 'No. MLBB Plus is a fan-made project and is not affiliated with or endorsed by Moonton.',
+  },
+  {
+    question: 'Where can I find the source code?',
+    answer: 'Use the View on GitHub button to open the repository and its documentation.',
+  },
+  {
+    question: 'How current is the reference data?',
+    answer: `The showcase uses a bundled snapshot aligned to patch ${repo001Meta.patch.version}, rather than live game data.`,
+  },
+]
 
 export default function Repo001Page() {
   const [activePreview, setActivePreview] = useState<PreviewTab>('home')
@@ -64,7 +80,7 @@ export default function Repo001Page() {
           <p className="overview-tag">Inside the app</p>
           <h2 className="section-title">{sections.featuresTitle}</h2>
           <p className="section-subtitle">{sections.featuresSubtitle}</p>
-          <ul className="feature-grid">
+          <ol className="feature-grid workflow-grid">
             {repo001Features.map((feature, index) => (
               <li key={feature.tab} className="feature-card">
                 <SafeImage
@@ -78,15 +94,17 @@ export default function Repo001Page() {
                 <span className="feature-number">0{index + 1}</span>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>
-                <ul className="feature-points">
-                  {feature.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
+                <DetailDisclosure title="What’s included">
+                  <ul className="feature-points">
+                    {feature.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </DetailDisclosure>
                 <button type="button" className="text-button" onClick={() => showPreview(feature.tab)}>
                   {feature.previewLabel} →
                 </button>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
@@ -119,22 +137,26 @@ export default function Repo001Page() {
                 <h3>{sections.heroPanel.title}</h3><span>{repo001Meta.heroCount} heroes</span>
               </div>
               <p>{sections.heroPanel.description}</p>
-              <ul className="detail-tab-list">
-                {sections.heroPanel.tabs.map((tab) => (
-                  <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
-                ))}
-              </ul>
+              <DetailDisclosure title={`Explore ${sections.heroPanel.title.toLowerCase()}`}>
+                <ul className="detail-tab-list">
+                  {sections.heroPanel.tabs.map((tab) => (
+                    <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
+                  ))}
+                </ul>
+              </DetailDisclosure>
             </div>
             <div className="reference-panel">
               <div className="reference-panel-header">
                 <h3>{sections.itemPanel.title}</h3><span>{repo001Meta.activeItemCount} active items</span>
               </div>
               <p>{sections.itemPanel.description}</p>
-              <ul className="detail-tab-list">
-                {sections.itemPanel.tabs.map((tab) => (
-                  <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
-                ))}
-              </ul>
+              <DetailDisclosure title={`Explore ${sections.itemPanel.title.toLowerCase()}`}>
+                <ul className="detail-tab-list">
+                  {sections.itemPanel.tabs.map((tab) => (
+                    <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
+                  ))}
+                </ul>
+              </DetailDisclosure>
             </div>
           </div>
           <div className="patch-showcase provenance-panel">
@@ -157,6 +179,20 @@ export default function Repo001Page() {
           </div>
           <div className="tech-tags" aria-label="Technology stack">
             {sections.techStack.map((tech) => <span key={tech}>{tech}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section faq-showcase" aria-labelledby="repo-faq-title">
+        <div className="container faq-container">
+          <p className="overview-tag">Good to know</p>
+          <h2 id="repo-faq-title" className="section-title">Frequently asked questions</h2>
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <DetailDisclosure key={faq.question} title={faq.question}>
+                <p>{faq.answer}</p>
+              </DetailDisclosure>
+            ))}
           </div>
         </div>
       </section>

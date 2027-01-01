@@ -28,3 +28,14 @@ test('image carousel supports wrapping controls and narrow screens', () => {
   assert.match(repoCss, /\.feature-image\s*\{[^}]*object-fit:\s*contain/s)
   assert.match(carouselCss, /@media \(max-width: 480px\)/)
 })
+
+test('theme, disclosure, and touch interaction styles are covered', () => {
+  assert.match(indexCss, /:root\[data-theme='dark'\]/)
+  assert.match(indexCss, /\.repo-card:focus-visible/)
+  assert.match(indexCss, /\.detail-disclosure summary/)
+  assert.match(carouselCss, /touch-action:\s*pan-y/)
+  assert.match(indexCss, /\.project-preview-image/)
+  assert.match(indexCss, /\.home-cta/)
+  assert.match(repoCss, /\.workflow-grid/)
+  assert.match(repoCss, /\.faq-list/)
+})

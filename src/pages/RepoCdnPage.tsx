@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import DetailDisclosure from '../components/DetailDisclosure'
 import {
   repoCdnCategories,
   repoCdnMeta,
@@ -41,6 +42,22 @@ export default function RepoCdnPage() {
     setQuery('')
     setCategory('All')
   }
+
+  const faqs = [
+    { question: 'What is repo.cdn?', answer: repoCdnMeta.description },
+    {
+      question: 'Is README.md the documentation?',
+      answer: 'No. This showcase uses the complete repository tree and release metadata; README.md is an empty placeholder.',
+    },
+    {
+      question: 'Where can I browse the skills?',
+      answer: `Use the searchable skill library above to explore all ${repoCdnMeta.skillCount} skills, or open the repository on GitHub.`,
+    },
+    {
+      question: 'Which release is shown?',
+      answer: `The showcase currently displays ${release.tag} (${release.versionName}) with its source and compatibility metadata.`,
+    },
+  ]
 
   return (
     <>
@@ -209,6 +226,20 @@ export default function RepoCdnPage() {
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="section faq-showcase" aria-labelledby="cdn-faq-title">
+        <div className="container faq-container">
+          <p className="overview-tag">Good to know</p>
+          <h2 id="cdn-faq-title" className="section-title">Frequently asked questions</h2>
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <DetailDisclosure key={faq.question} title={faq.question}>
+                <p>{faq.answer}</p>
+              </DetailDisclosure>
+            ))}
+          </div>
         </div>
       </section>
 
