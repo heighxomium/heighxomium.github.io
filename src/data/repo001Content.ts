@@ -139,8 +139,6 @@ export const repo001Content = {
     techTitle: 'Built for Android',
     techSubtitle: 'One Kotlin module with Compose UI, bundled JSON datasets and a foreground overlay service.',
     techStack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Navigation Compose', 'Coil', 'Supabase'],
-    ctaTitle: 'Explore the source',
-    ctaDescription: 'See the app, datasets, documentation and release workflow on GitHub.',
     assetCredit: `Fan-made project. Game names and artwork belong to their respective owners. ${repo001Meta.title} is not affiliated with or endorsed by Moonton.`,
   },
 }

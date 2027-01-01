@@ -6,7 +6,6 @@ import { RepositoryHero } from '@/components/RepositoryHero'
 import { RepoCarousel } from '@/components/RepoCarousel'
 import { GuideWidget } from '@/components/GuideWidget'
 import { Faq } from '@/components/Faq'
-import { CtaBand } from '@/components/CtaBand'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
 import SafeImage from '@/components/SafeImage'
 
@@ -113,7 +112,6 @@ export default function Repo001Page() {
         </div>
       </section>
       <Faq items={faqs} />
-      <CtaBand title={sections.ctaTitle} description={sections.ctaDescription} href={repo001Meta.url} action={`Open ${repo001Meta.name}`} external />
       <p className="px-6 pb-10 text-center text-xs text-muted-foreground">{sections.assetCredit}</p>
     </>
   )
