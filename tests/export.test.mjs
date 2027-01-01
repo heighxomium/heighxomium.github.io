@@ -16,6 +16,8 @@ test('production export contains hashed assets and both repository routes', (con
   assert.doesNotMatch(home, /\/src\/main\.tsx/)
   assert.match(home, /Repository showcase/)
   assert.match(home, /data-slot="marquee"/)
+  assert.match(home, /data-slot="expandable-card"/)
+  assert.match(home, /aria-haspopup="dialog"/)
   assert.match(home, /Our principles/)
   for (const value of ['Efficient', 'Robust', 'Future proof', 'Flexible', 'Quality']) {
     assert.match(home, new RegExp(value))
