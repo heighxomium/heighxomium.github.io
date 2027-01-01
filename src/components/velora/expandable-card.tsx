@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ interface ExpandableCardProps {
   /** Rendered in both the collapsed card and the expanded panel */
   media?: React.ReactNode;
   className?: string;
+  backgroundImage?: string;
 }
 
 /**
@@ -25,6 +26,7 @@ export function ExpandableCard({
   children,
   media,
   className,
+  backgroundImage,
 }: ExpandableCardProps) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -75,6 +77,13 @@ export function ExpandableCard({
   const spring = reducedMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 320, damping: 32 };
+  const backgroundStyle: CSSProperties | undefined = backgroundImage
+    ? {
+        backgroundImage: `linear-gradient(to bottom, color-mix(in oklab, var(--card) 72%, transparent), color-mix(in oklab, var(--card) 92%, transparent)), url("/${backgroundImage}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }
+    : undefined;
 
   return (
     <>
@@ -84,6 +93,7 @@ export function ExpandableCard({
         layoutId={`card-${id}`}
         onClick={() => setOpen(true)}
         transition={spring}
+        style={backgroundStyle}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? `dialog-${id}` : undefined}
@@ -131,6 +141,7 @@ export function ExpandableCard({
               id={`dialog-${id}`}
               layoutId={`card-${id}`}
               transition={spring}
+              style={backgroundStyle}
               role="dialog"
               aria-modal="true"
               aria-labelledby={`title-${id}`}

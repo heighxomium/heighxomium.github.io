@@ -9,6 +9,7 @@ export interface Repo {
   topics: readonly string[]
   featured?: boolean
   detailsPath?: string
+  backgroundImage?: string
 }
 
 export const repos: Repo[] = [
@@ -20,6 +21,7 @@ export const repos: Repo[] = [
     topics: repo001Meta.topics,
     featured: repo001Meta.featured,
     detailsPath: repo001Meta.detailsPath,
+    backgroundImage: 'repo-001/card-background.jpg',
   },
   {
     name: repoCdnMeta.name,

@@ -13,6 +13,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
       title={repo.name}
       subtitle={repo.description}
       className="h-full border-border/70 bg-card/80"
+      backgroundImage={repo.backgroundImage}
       media={
         <div className="flex items-center justify-between gap-3 rounded-xl border bg-muted/40 p-4">
           <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-primary/10 text-sm font-bold text-primary">{monogram}</span>
