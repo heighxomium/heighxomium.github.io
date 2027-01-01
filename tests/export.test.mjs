@@ -35,6 +35,7 @@ test('production export contains hashed assets and both repository routes', (con
   const repo001ApkUrl = repo001Meta.match(/"downloadUrl": "([^"]+)"/)?.[1]
   assert.ok(repo001ApkUrl)
   assert.match(repo001, /MLBB Plus/)
+  assert.match(repo001, /repo-001\/hero-background\.jpg/)
   assert.match(repo001, /data-slot="image-slider"/)
   assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
   assert.doesNotMatch(repo001, /Explore the source|See the app, datasets/)
