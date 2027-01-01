@@ -13,7 +13,6 @@ export const organization = {
     eyebrow: 'Organization overview',
     title: 'Open source.',
     titleAccent: 'Built with purpose.',
-    primaryAction: 'Explore repositories',
   },
   principles: {
     eyebrow: 'Our principles',
