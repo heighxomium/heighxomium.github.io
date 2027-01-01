@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { test } from 'node:test'
+
+const indexPath = new URL('../out/index.html', import.meta.url)
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+
+test('production export contains hashed assets and both repository routes', (context) => {
+  if (!existsSync(indexPath)) {
+    context.skip('Run npm run build before the export test')
+    return
+  }
+
+  const home = read('out/index.html')
+  assert.match(home, /_next\/static\/chunks\//)
+  assert.doesNotMatch(home, /\/src\/main\.tsx/)
+  assert.match(home, /Repository showcase/)
+  assert.match(home, /Our principles/)
+
+  for (const route of ['repos/repo.001/index.html', 'repos/repo.cdn/index.html']) {
+    assert.ok(existsSync(new URL(`../out/${route}`, import.meta.url)), route)
+  }
+
+  const repo001 = read('out/repos/repo.001/index.html')
+  assert.match(repo001, /MLBB Plus/)
+  assert.match(repo001, /data-slot="image-slider"/)
+  assert.match(repo001, /Interactive app preview|Select a screen/)
+
+  const repoCdn = read('out/repos/repo.cdn/index.html')
+  assert.match(repoCdn, /Full repository structure/)
+  assert.match(repoCdn, /Search skills/)
+})
