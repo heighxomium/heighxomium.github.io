@@ -1,5 +1,6 @@
 import { organization } from '@/data/organization'
-import { BentoCard, BentoGrid } from '@/components/velora/bento-grid'
+import { BentoCard } from '@/components/velora/bento-grid'
+import { Marquee } from '@/components/velora/marquee'
 
 export function OrganizationValues() {
   const { principles } = organization
@@ -14,16 +15,17 @@ export function OrganizationValues() {
           </div>
           <p className="max-w-md text-sm text-muted-foreground">{principles.note}</p>
         </div>
-        <BentoGrid className="mt-10 auto-rows-[13rem] md:grid-cols-5">
+        <Marquee pauseOnHover repeat={2} className="mt-10 w-full [--duration:28s] [--gap:1rem]">
           {principles.values.map((value, index) => (
             <BentoCard
               key={value.name}
               name={value.name}
               description={value.description}
               icon={<span className="text-sm font-semibold tracking-widest">{String(index + 1).padStart(2, '0')}</span>}
+              className="min-h-40 w-72 shrink-0"
             />
           ))}
-        </BentoGrid>
+        </Marquee>
       </div>
     </section>
   )

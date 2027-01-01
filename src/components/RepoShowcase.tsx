@@ -1,15 +1,12 @@
 'use client'
 
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, type KeyboardEvent } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 import { repos } from '@/data/repos'
-import { filterRepos } from '@/utils/repos'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { RepoCard } from '@/components/RepoCard'
 
 const sortedRepos = [...repos].sort((a, b) => a.featured && !b.featured ? -1 : b.featured && !a.featured ? 1 : 0)
-const topics = Array.from(new Set(repos.flatMap((repo) => repo.topics))).sort()
 
 function getScrollBehavior(): ScrollBehavior {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
@@ -17,12 +14,7 @@ function getScrollBehavior(): ScrollBehavior {
 
 export function RepoShowcase() {
   const gridRef = useRef<HTMLUListElement>(null)
-  const searchId = useId()
-  const [query, setQuery] = useState('')
-  const [topic, setTopic] = useState('All')
-  const visibleRepos = useMemo(() => filterRepos(sortedRepos, query, topic), [query, topic])
-  const hasMultipleVisible = visibleRepos.length > 1
-  const hasFilters = query.trim().length > 0 || topic !== 'All'
+  const hasMultipleVisible = sortedRepos.length > 1
 
   function scrollRepositories(direction: number) {
     const grid = gridRef.current
@@ -43,11 +35,6 @@ export function RepoShowcase() {
     }
   }
 
-  function clearFilters() {
-    setQuery('')
-    setTopic('All')
-  }
-
   return (
     <section id="repositories" className="px-6 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl">
@@ -55,7 +42,7 @@ export function RepoShowcase() {
           <div>
             <p className="text-sm font-medium text-primary">Public projects</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Repository showcase</h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground">Search and filter open source projects from the heighxomium organization.</p>
+            <p className="mt-4 max-w-2xl text-muted-foreground">Browse open source projects from the heighxomium organization.</p>
           </div>
           {hasMultipleVisible && (
             <div className="flex gap-2" role="group" aria-label="Repository carousel controls">
@@ -64,32 +51,15 @@ export function RepoShowcase() {
             </div>
           )}
         </div>
-        <div className="mt-10 grid gap-4">
-          <div>
-            <label htmlFor={searchId} className="mb-2 block text-sm font-medium">Search repositories</label>
-            <Input id={searchId} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by name, language, or topic" className="h-12 rounded-xl px-4" />
-          </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter repositories by topic">
-            <Button type="button" variant={topic === 'All' ? 'default' : 'outline'} size="sm" aria-pressed={topic === 'All'} onClick={() => setTopic('All')} className="min-h-10 rounded-full px-4">All <span className="ml-1 text-xs"> {sortedRepos.length}</span></Button>
-            {topics.map((item) => (
-              <Button key={item} type="button" variant={topic === item ? 'default' : 'outline'} size="sm" aria-pressed={topic === item} onClick={() => setTopic(item)} className="min-h-10 rounded-full px-4">{item} <span className="ml-1 text-xs"> {sortedRepos.filter((repo) => repo.topics.includes(item)).length}</span></Button>
-            ))}
-          </div>
-        </div>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground" aria-live="polite">Showing {visibleRepos.length} of {sortedRepos.length} repositories</p>
-          {hasFilters && <Button type="button" variant="ghost" size="sm" onClick={clearFilters} className="min-h-10 px-2 text-primary">Clear filters</Button>}
-        </div>
         {hasMultipleVisible && <p id="repo-scroll-hint" className="mt-4 text-sm text-muted-foreground">Scroll, swipe, or use the arrow keys to explore more repositories.</p>}
-        {visibleRepos.length > 0 ? (
-          <ul ref={gridRef} className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" aria-label="Repository list" aria-describedby={hasMultipleVisible ? 'repo-scroll-hint' : undefined} aria-keyshortcuts="ArrowLeft ArrowRight Home End" tabIndex={0} onKeyDown={handleKeyDown}>
-            {visibleRepos.map((repo) => <li key={repo.name} className="w-[85vw] max-w-sm shrink-0 snap-start sm:w-96"><RepoCard repo={repo} /></li>)}
+        {sortedRepos.length > 0 ? (
+          <ul ref={gridRef} className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" aria-label="Repository list" aria-describedby={hasMultipleVisible ? 'repo-scroll-hint' : undefined} aria-keyshortcuts="ArrowLeft ArrowRight Home End" tabIndex={0} onKeyDown={handleKeyDown}>
+            {sortedRepos.map((repo) => <li key={repo.name} className="w-[85vw] max-w-sm shrink-0 snap-start sm:w-96"><RepoCard repo={repo} /></li>)}
           </ul>
         ) : (
-          <div role="status" className="mt-5 rounded-2xl border border-dashed p-10 text-center">
+          <div role="status" className="mt-10 rounded-2xl border border-dashed p-10 text-center">
             <h3 className="text-lg font-semibold">No repositories found</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Try another search or topic.</p>
-            <Button type="button" variant="outline" size="sm" onClick={clearFilters} className="mt-5 min-h-10 rounded-full px-4">Clear filters</Button>
+            <p className="mt-2 text-sm text-muted-foreground">Check back soon for new projects.</p>
           </div>
         )}
       </div>
