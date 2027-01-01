@@ -40,7 +40,7 @@ test('production export contains hashed assets and both repository routes', (con
   assert.doesNotMatch(repo001, /Floating guide overlay|Guidance without leaving the game|id="guide-role"/)
   assert.match(repo001, /Hero explorer/)
   assert.ok(repo001.includes(`href="${repo001ApkUrl}"`))
-  assert.match(repo001, />download</)
+  assert.match(repo001, />Download</)
   assert.match(repo001, /About MLBB Plus/)
   assert.match(repo001, /Use left and right arrow keys to change screenshots/)
   assert.match(repo001, /aria-label="Previous screenshot"/)
