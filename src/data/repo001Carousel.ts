@@ -11,9 +11,19 @@ export const repo001CarouselSlides: Repo001CarouselSlide[] = [
     "caption": "Builds and win rates"
   },
   {
+    "src": "repo-001/carousel/guide-settings.jpg",
+    "alt": "Floating guide settings showing permission, display modes, lane, and playstyle controls",
+    "caption": "Guide settings"
+  },
+  {
     "src": "repo-001/carousel/guide.jpg",
     "alt": "Floating guide controls over an in-game hero draft",
     "caption": "Floating guide overlay"
+  },
+  {
+    "src": "repo-001/carousel/hero-stats.jpg",
+    "alt": "Hero statistics screen with win, pick, ban rates, meta rank, and seven-day trends",
+    "caption": "Hero stats and trends"
   },
   {
     "src": "repo-001/carousel/heroes.jpg",
@@ -24,6 +34,11 @@ export const repo001CarouselSlides: Repo001CarouselSlide[] = [
     "src": "repo-001/carousel/home.jpg",
     "alt": "MLBB Plus home screen with repository shortcuts and Launch Widget",
     "caption": "Home overview"
+  },
+  {
+    "src": "repo-001/carousel/item-details.jpg",
+    "alt": "Item details screen explaining stats, passive, usage, and when to buy",
+    "caption": "Item details"
   },
   {
     "src": "repo-001/carousel/items.jpg",
@@ -44,5 +59,10 @@ export const repo001CarouselSlides: Repo001CarouselSlide[] = [
     "src": "repo-001/carousel/patch.jpg",
     "alt": "Patch Notes spotlight showing a hero revamp and balance changes",
     "caption": "Patch notes"
+  },
+  {
+    "src": "repo-001/carousel/spell-cooldowns.jpg",
+    "alt": "In-game overlay showing spell cooldown timers including Flicker",
+    "caption": "Spell cooldowns"
   }
 ]

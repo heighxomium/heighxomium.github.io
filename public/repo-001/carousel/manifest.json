@@ -27,6 +27,22 @@
     "alt": "Hero matchup screen showing synergies, counters, and win rates",
     "caption": "Matchups and counters"
   },
+  "guide-settings.jpg": {
+    "alt": "Floating guide settings showing permission, display modes, lane, and playstyle controls",
+    "caption": "Guide settings"
+  },
+  "hero-stats.jpg": {
+    "alt": "Hero statistics screen with win, pick, ban rates, meta rank, and seven-day trends",
+    "caption": "Hero stats and trends"
+  },
+  "item-details.jpg": {
+    "alt": "Item details screen explaining stats, passive, usage, and when to buy",
+    "caption": "Item details"
+  },
+  "spell-cooldowns.jpg": {
+    "alt": "In-game overlay showing spell cooldown timers including Flicker",
+    "caption": "Spell cooldowns"
+  },
   "patch.jpg": {
     "alt": "Patch Notes spotlight showing a hero revamp and balance changes",
     "caption": "Patch notes"
