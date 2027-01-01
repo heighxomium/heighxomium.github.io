@@ -1,15 +1,40 @@
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header'
-import OrganizationOverview from './components/OrganizationOverview'
-import RepoGrid from './components/RepoGrid'
 import Footer from './components/Footer'
+import HomePage from './pages/HomePage'
+import Repo001Page from './pages/Repo001Page'
+
+function ScrollManager() {
+  const { pathname, search } = useLocation()
+
+  useEffect(() => {
+    const section = new URLSearchParams(search).get('section')
+    const frame = window.requestAnimationFrame(() => {
+      if (section) {
+        document.getElementById(section)?.scrollIntoView()
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+      }
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname, search])
+
+  return null
+}
 
 export default function App() {
   return (
     <div className="app">
+      <ScrollManager />
       <Header />
       <main>
-        <OrganizationOverview />
-        <RepoGrid />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/repos/repo.001" element={<Repo001Page />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
       </main>
       <Footer />
     </div>

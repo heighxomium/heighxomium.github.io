@@ -5,6 +5,7 @@ export interface Repo {
   language: string
   topics: string[]
   featured?: boolean
+  detailsPath?: string
 }
 
 export const repos: Repo[] = [
@@ -16,5 +17,6 @@ export const repos: Repo[] = [
     language: 'Kotlin',
     topics: ['android', 'jetpack-compose', 'gradle'],
     featured: true,
+    detailsPath: '/repos/repo.001',
   },
 ]

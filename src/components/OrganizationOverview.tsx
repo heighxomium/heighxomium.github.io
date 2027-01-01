@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export default function OrganizationOverview() {
   return (
     <section id="overview" className="section overview">
@@ -9,9 +11,9 @@ export default function OrganizationOverview() {
           Android applications to developer tools.
         </p>
         <div className="overview-actions">
-          <a href="#repositories" className="overview-cta">
+          <Link to="/?section=repositories" className="overview-cta">
             Explore repositories
-          </a>
+          </Link>
           <a
             href="https://github.com/heighxomium"
             target="_blank"

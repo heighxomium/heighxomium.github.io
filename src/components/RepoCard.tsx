@@ -1,13 +1,9 @@
+import { Link } from 'react-router'
 import type { Repo } from '../data/repos'
 
 export default function RepoCard({ repo }: { repo: Repo }) {
-  return (
-    <a
-      href={repo.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="repo-card"
-    >
+  const content = (
+    <>
       <div className="repo-card-header">
         <h3 className="repo-name">{repo.name}</h3>
         {repo.featured && <span className="repo-badge">Featured</span>}
@@ -21,6 +17,25 @@ export default function RepoCard({ repo }: { repo: Repo }) {
           </span>
         ))}
       </div>
+    </>
+  )
+
+  if (repo.detailsPath) {
+    return (
+      <Link to={repo.detailsPath} className="repo-card">
+        {content}
+      </Link>
+    )
+  }
+
+  return (
+    <a
+      href={repo.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="repo-card"
+    >
+      {content}
     </a>
   )
 }

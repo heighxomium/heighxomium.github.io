@@ -1,26 +1,37 @@
 # heighxomium.github.io — Organization Website
 
 ## Goal
-React-based landing page showcasing heighxomium's open-source repositories (repo.001 "MLBB Plus" first, more later).
+React-based website showcasing heighxomium's open-source repositories, starting with repo.001 "MLBB Plus".
 
 ## Stack
 - **React 18 + TypeScript + Vite** — fast, modern, static build output for GitHub Pages
-- Plain CSS with CSS variables for the dark theme (no UI library needed)
+- **React Router 7 + HashRouter** — static-hosting-friendly routes without server rewrites
+- Plain CSS with CSS variables; no UI library required
 
-## Page structure (single page, organization overview + repository showcase)
+## Home page
 1. **Header** — org name + nav (Overview, Repositories, GitHub link)
 2. **Organization overview** — org name, description, and links to repositories/GitHub
-3. **Repository showcase** — horizontally scrolling card row, data-driven from a `repos.ts` config file
+3. **Repository showcase** — horizontally scrolling semantic card list, data-driven from `repos.ts`
 4. **Footer** — GitHub org link, copyright
 
-## Design
-- Modern dark theme: near-black background, subtle borders, accent color (e.g. indigo/violet)
-- Card-based repo display: name, description, language badge, topics, GitHub link
-- Horizontal scrolling keeps the showcase usable as more repositories are added
+## Repo.001 page
+- Route: `/repos/repo.001` (available as `#/repos/repo.001` on static hosting)
+- Hero with app summary, GitHub CTA, dataset counts, and an interactive phone preview
+- Preview tabs for Home, Heroes, Items, Patch notes, and the floating guide
+- Feature cards linking to interactive previews
+- Role-aware guide widget with Full, Simplified, and Mini modes
+- Hero/item reference panels using bundled repo.001 artwork and snapshot data
+- Technology stack, source CTA, access note, and asset attribution
+
+## Design and UX
+- Modern dark theme with indigo organization accents and gold MLBB Plus accents
+- Responsive layouts, semantic lists, visible focus states, keyboard-operable controls, and reduced-motion support
+- Horizontal repository scrolling remains ready for additional repositories
 
 ## Extensibility
-- Repositories defined in `src/data/repos.ts` — add new entries as repos are created
-- Component-based: `Header`, `OrganizationOverview`, `RepoCard`, `RepoGrid`, `Footer`
+- Repositories defined in `src/data/repos.ts`; add `detailsPath` for a dedicated page
+- Showcase data and artwork live in `src/data/repo001.ts` and `public/repo-001/`
+- Components are split into page, preview, guide, and card modules
 
 ## Deployment
 - `vite build` → `dist/` static files served by GitHub Pages

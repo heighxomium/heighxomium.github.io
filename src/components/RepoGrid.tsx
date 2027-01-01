@@ -5,6 +5,7 @@ export default function RepoGrid() {
   const sorted = [...repos].sort((a, b) =>
     a.featured && !b.featured ? -1 : b.featured && !a.featured ? 1 : 0,
   )
+  const hasMultipleRepos = sorted.length > 1
 
   return (
     <section id="repositories" className="section">
@@ -13,16 +14,23 @@ export default function RepoGrid() {
         <p className="section-subtitle">
           Public projects from the heighxomium organization.
         </p>
-        <div
+        {hasMultipleRepos && (
+          <p id="repo-scroll-hint" className="repo-scroll-hint">
+            Scroll horizontally to explore more repositories.
+          </p>
+        )}
+        <ul
           className="repo-grid"
-          role="region"
           aria-label="Repository list"
+          aria-describedby={hasMultipleRepos ? 'repo-scroll-hint' : undefined}
           tabIndex={0}
         >
           {sorted.map((repo) => (
-            <RepoCard key={repo.name} repo={repo} />
+            <li key={repo.name} className="repo-grid-item">
+              <RepoCard repo={repo} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
