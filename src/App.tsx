@@ -1,6 +1,5 @@
 import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
+import OrganizationOverview from './components/OrganizationOverview'
 import RepoGrid from './components/RepoGrid'
 import Footer from './components/Footer'
 
@@ -9,8 +8,7 @@ export default function App() {
     <div className="app">
       <Header />
       <main>
-        <Hero />
-        <About />
+        <OrganizationOverview />
         <RepoGrid />
       </main>
       <Footer />

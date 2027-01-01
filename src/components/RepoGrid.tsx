@@ -9,7 +9,7 @@ export default function RepoGrid() {
   return (
     <section id="repositories" className="section">
       <div className="container">
-        <h2 className="section-title">Repositories</h2>
+        <h2 className="section-title">Repository showcase</h2>
         <p className="section-subtitle">
           Public projects from the heighxomium organization.
         </p>
