@@ -1,0 +1,61 @@
+import { repoCdnMeta } from './repoCdn'
+
+export const repoCdnContent = {
+  structure: [
+    {
+      path: 'releases/',
+      description: 'APK metadata, tags, source revisions, release notes, and rollback policy. Directories without details are placeholders.',
+      meta: repoCdnMeta.releasePaths.join(' · '),
+    },
+    {
+      path: 'skills/',
+      description: `${repoCdnMeta.skillCount} focused SKILL.md guides across Android, engineering, delivery, security, and quality.`,
+      meta: 'One directory per skill',
+    },
+    {
+      path: 'README.md',
+      description: 'Empty placeholder; this showcase uses the complete tree and release metadata.',
+    },
+  ],
+  release: {
+    eyebrow: 'Release distribution',
+    title: 'Traceable from source to artifact',
+    subtitle: `${repoCdnMeta.name} distributes the ${repoCdnMeta.release.sourceRepository} Android release with version, source, signing, integrity, and rollback metadata kept alongside the artifact.`,
+    steps: ['Source commit', 'Build & validate', 'Signed artifact', 'Release metadata', 'Rollback-safe delivery'],
+    latestTagLabel: 'Latest tag',
+    versionLabel: 'Version',
+    codeLabel: 'Code',
+    sourceRevisionLabel: 'Source revision',
+    schemaLabel: 'schema v',
+    compatibilityLabel: 'Android compatibility',
+    sdkLabel: 'SDK',
+    compatibilityDescription: 'Minimum and target SDK values from the release details.',
+    rollbackLabel: 'Rollback policy',
+    keepPreviousLabel: 'Keep previous',
+    retriesLabel: 'retries',
+    previousRetained: 'Previous artifacts are retained.',
+    previousNotRetained: 'Previous artifacts are not retained.',
+    notesAvailable: 'Release notes are available.',
+    notesUnavailable: 'Changelog unavailable in this release record; the source commit is recorded.',
+    fallbackLabel: 'Fallback sources recorded:',
+    historyLabel: 'View release history ↗',
+  },
+  skills: {
+    eyebrow: 'Agent skill library',
+    title: `${repoCdnMeta.skillCount} focused skills, one discoverable structure`,
+    subtitle: 'Every skill has its own SKILL.md file with a purpose, usage guidance, invariants, verification checklist, and failure recovery notes.',
+    searchLabel: 'Search skills',
+    searchPlaceholder: 'Search by name, topic, or description',
+    resultsPrefix: 'Showing',
+    resultsSuffix: 'skills',
+    emptyTitle: 'No matching skills',
+    emptyDescription: 'Try another search or category.',
+    clearLabel: 'Clear filters',
+  },
+  cta: {
+    title: `Explore ${repoCdnMeta.name}`,
+    description: 'Browse release artifacts and skill instructions on GitHub.',
+    action: `Open ${repoCdnMeta.name}`,
+  },
+  assetCredit: `Built from the complete ${repoCdnMeta.name} tree, including all ${repoCdnMeta.skillCount} SKILL.md files and release metadata. README.md is empty.`,
+}

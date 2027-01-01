@@ -34,12 +34,16 @@ test('repo.cdn metadata covers the complete skill library and route', () => {
   const repo = repos.find((item) => item.name === repoCdnMeta.name)
   assert.equal(repo?.detailsPath, repoCdnMeta.detailsPath)
   assert.equal(repoCdnMeta.skillCount, repoCdnSkills.length)
-  assert.equal(repoCdnSkills.length, 48)
+  assert.ok(repoCdnSkills.length > 0)
   assert.equal(new Set(repoCdnSkills.map((skill) => skill.slug)).size, repoCdnSkills.length)
   for (const skill of repoCdnSkills) {
     assert.ok(repoCdnCategories.includes(skill.category))
   }
   assert.equal(repoCdnMeta.release.fallbackSourceCount, 0)
+  const serializedMeta = JSON.stringify(repoCdnMeta)
+  assert.ok(!serializedMeta.includes('apkUrl'))
+  assert.ok(!serializedMeta.includes('apkSha256'))
+  assert.ok(!serializedMeta.includes('signingCertSha256'))
 })
 
 test('image fallback preserves valid sources and creates a fallback on failure', () => {
@@ -73,7 +77,7 @@ test('repo.cdn route renders release structure and the searchable skill library'
   assert.match(html, /Release distribution/)
   assert.match(html, /Search skills/)
   assert.ok(html.includes(String(repoCdnMeta.skillCount)))
-  assert.match(html, /agent-editing-discipline/)
+  assert.ok(html.includes(repoCdnSkills[0].slug))
 })
 
 test('repo.001 route renders the showcase and uses shared metadata', () => {
@@ -84,7 +88,7 @@ test('repo.001 route renders the showcase and uses shared metadata', () => {
       React.createElement(App),
     ),
   )
-  assert.match(html, /MLBB Plus/)
+  assert.ok(html.includes(repo001Meta.title))
   assert.match(html, /Interactive app preview/)
   assert.match(html, /Guide display mode/)
   assert.ok(html.includes(String(repo001Meta.heroCount)))

@@ -5,6 +5,7 @@ import {
   repoCdnMeta,
   repoCdnSkills,
 } from '../data/repoCdn'
+import { repoCdnContent } from '../data/repoCdnContent'
 import '../repo001.css'
 import '../repoCdn.css'
 
@@ -13,13 +14,10 @@ const categoryCounts = repoCdnCategories.map((category) => ({
   count: repoCdnSkills.filter((skill) => skill.category === category).length,
 }))
 
-const releaseSteps = [
-  'Source commit',
-  'Build & validate',
-  'Signed artifact',
-  'Release metadata',
-  'Rollback-safe delivery',
-]
+const structureCopy = repoCdnContent.structure
+const releaseCopy = repoCdnContent.release
+const skillCopy = repoCdnContent.skills
+const ctaCopy = repoCdnContent.cta
 
 export default function RepoCdnPage() {
   const [query, setQuery] = useState('')
@@ -76,20 +74,13 @@ export default function RepoCdnPage() {
           <div className="cdn-structure-card">
             <p className="preview-label">Full repository structure</p>
             <div className="cdn-tree">
-              <div>
-                <span>releases/</span>
-                <p>APK metadata, tags, source revisions, release notes, and rollback policy.</p>
-                <strong>repo.001 · repo.002 placeholder</strong>
-              </div>
-              <div>
-                <span>skills/</span>
-                <p>{repoCdnMeta.skillCount} focused SKILL.md guides across Android, engineering, delivery, security, and quality.</p>
-                <strong>One directory per skill</strong>
-              </div>
-              <div>
-                <span>README.md</span>
-                <p>Empty placeholder; this showcase uses the complete tree and release metadata.</p>
-              </div>
+              {structureCopy.map((item) => (
+                <div key={item.path}>
+                  <span>{item.path}</span>
+                  <p>{item.description}</p>
+                  {item.meta && <strong>{item.meta}</strong>}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -97,36 +88,33 @@ export default function RepoCdnPage() {
 
       <section id="release" className="section cdn-release-section">
         <div className="container">
-          <p className="overview-tag">Release distribution</p>
-          <h2 className="section-title">Traceable from source to artifact</h2>
-          <p className="section-subtitle">
-            repo.cdn distributes the repo.001 Android release with version, source, signing,
-            integrity, and rollback metadata kept alongside the artifact.
-          </p>
+          <p className="overview-tag">{releaseCopy.eyebrow}</p>
+          <h2 className="section-title">{releaseCopy.title}</h2>
+          <p className="section-subtitle">{releaseCopy.subtitle}</p>
           <div className="cdn-release-grid">
             <div className="cdn-release-card">
-              <span>Latest tag</span>
+              <span>{releaseCopy.latestTagLabel}</span>
               <strong>{release.tag}</strong>
-              <p>Version {release.versionName} · Code {release.versionCode}</p>
+              <p>{releaseCopy.versionLabel} {release.versionName} · {releaseCopy.codeLabel} {release.versionCode}</p>
             </div>
             <div className="cdn-release-card">
-              <span>Source revision</span>
+              <span>{releaseCopy.sourceRevisionLabel}</span>
               <strong>{release.sourceRepository} · {release.sourceCommit.slice(0, 7)}</strong>
-              <p>{release.primarySource} · schema v{release.schemaVersion}</p>
+              <p>{release.primarySource} · {releaseCopy.schemaLabel}{release.schemaVersion}</p>
             </div>
             <div className="cdn-release-card">
-              <span>Android compatibility</span>
-              <strong>SDK {repoCdnMeta.minSdk} → {repoCdnMeta.targetSdk}</strong>
-              <p>Minimum and target SDK values from the release details.</p>
+              <span>{releaseCopy.compatibilityLabel}</span>
+              <strong>{releaseCopy.sdkLabel} {repoCdnMeta.minSdk} → {repoCdnMeta.targetSdk}</strong>
+              <p>{releaseCopy.compatibilityDescription}</p>
             </div>
             <div className="cdn-release-card">
-              <span>Rollback policy</span>
-              <strong>Keep previous · {release.rollbackMaxRetries} retries</strong>
-              <p>{release.rollbackKeepPrevious ? 'Previous artifacts are retained.' : 'Previous artifacts are not retained.'}</p>
+              <span>{releaseCopy.rollbackLabel}</span>
+              <strong>{releaseCopy.keepPreviousLabel} · {release.rollbackMaxRetries} {releaseCopy.retriesLabel}</strong>
+              <p>{release.rollbackKeepPrevious ? releaseCopy.previousRetained : releaseCopy.previousNotRetained}</p>
             </div>
           </div>
           <div className="cdn-pipeline" aria-label="Release flow">
-            {releaseSteps.map((step, index) => (
+            {releaseCopy.steps.map((step, index) => (
               <div key={step}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <p>{step}</p>
@@ -135,10 +123,8 @@ export default function RepoCdnPage() {
           </div>
           <div className="cdn-release-footer">
             <p>
-              {release.releaseNotesAvailable
-                ? 'Release notes are available.'
-                : 'Changelog unavailable in this release record; the source commit is recorded.'}
-              {' '}Fallback sources recorded: {release.fallbackSourceCount}.
+              {release.releaseNotesAvailable ? releaseCopy.notesAvailable : releaseCopy.notesUnavailable}
+              {' '}{releaseCopy.fallbackLabel} {release.fallbackSourceCount}.
             </p>
             <a
               className="text-button"
@@ -146,7 +132,7 @@ export default function RepoCdnPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              View release history ↗
+              {releaseCopy.historyLabel}
             </a>
           </div>
         </div>
@@ -154,21 +140,18 @@ export default function RepoCdnPage() {
 
       <section id="skills" className="section cdn-skills-section">
         <div className="container">
-          <p className="overview-tag">Agent skill library</p>
-          <h2 className="section-title">{repoCdnMeta.skillCount} focused skills, one discoverable structure</h2>
-          <p className="section-subtitle">
-            Every skill has its own SKILL.md file with a purpose, usage guidance, invariants,
-            verification checklist, and failure recovery notes.
-          </p>
+          <p className="overview-tag">{skillCopy.eyebrow}</p>
+          <h2 className="section-title">{skillCopy.title}</h2>
+          <p className="section-subtitle">{skillCopy.subtitle}</p>
           <div className="cdn-skill-controls">
             <div className="cdn-search-field">
-              <label htmlFor="cdn-skill-search">Search skills</label>
+              <label htmlFor="cdn-skill-search">{skillCopy.searchLabel}</label>
               <input
                 id="cdn-skill-search"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search by name, topic, or description"
+                placeholder={skillCopy.searchPlaceholder}
               />
             </div>
             <div className="cdn-filter-chips" role="group" aria-label="Filter skills by category">
@@ -194,7 +177,7 @@ export default function RepoCdnPage() {
             </div>
           </div>
           <p className="cdn-results-count" aria-live="polite">
-            Showing {filteredSkills.length} of {repoCdnMeta.skillCount} skills
+            {skillCopy.resultsPrefix} {filteredSkills.length} of {repoCdnMeta.skillCount} {skillCopy.resultsSuffix}
           </p>
           {filteredSkills.length > 0 ? (
             <ul className="cdn-skill-grid">
@@ -219,10 +202,10 @@ export default function RepoCdnPage() {
             </ul>
           ) : (
             <div className="cdn-empty-state" role="status">
-              <h3>No matching skills</h3>
-              <p>Try another search or category.</p>
+              <h3>{skillCopy.emptyTitle}</h3>
+              <p>{skillCopy.emptyDescription}</p>
               <button type="button" className="button button-secondary" onClick={clearFilters}>
-                Clear filters
+                {skillCopy.clearLabel}
               </button>
             </div>
           )}
@@ -232,8 +215,8 @@ export default function RepoCdnPage() {
       <section className="repo-detail-cta">
         <div className="container">
           <div>
-            <h2>Explore repo.cdn</h2>
-            <p>Browse release artifacts and skill instructions on GitHub.</p>
+            <h2>{ctaCopy.title}</h2>
+            <p>{ctaCopy.description}</p>
           </div>
           <a
             className="button button-primary"
@@ -241,14 +224,11 @@ export default function RepoCdnPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open repo.cdn
+            {ctaCopy.action}
           </a>
         </div>
       </section>
-      <p className="asset-credit">
-        Built from the complete repo.cdn tree, including all {repoCdnMeta.skillCount} SKILL.md files
-        and release metadata. README.md is empty.
-      </p>
+      <p className="asset-credit">{repoCdnContent.assetCredit}</p>
     </>
   )
 }

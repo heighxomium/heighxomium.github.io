@@ -38,12 +38,16 @@ React-based website showcasing heighxomium's open-source repositories, starting 
 - Horizontal repository scrolling remains ready for additional repositories
 
 ## Extensibility
-- `repo001Meta` and `repoCdnMeta` are the single sources for repository routes, counts, metadata, descriptions, and URLs
-- Repositories defined in `src/data/repos.ts`; add `detailsPath` for a dedicated page
-- Showcase data and artwork live in `src/data/` and `public/`
-- Components are split into page, preview, guide, card, and safe-image modules
+- `src/data/repo001Meta.ts` and `src/data/repoCdn.ts` are generated sources for repository routes, counts, metadata, descriptions, and URLs.
+- `src/data/repo001Content.ts` and `src/data/repoCdnContent.ts` keep showcase copy separate from page components.
+- Run `npm run sync:content` after repository content changes. It reads the sibling `repo.001` and `repo.cdn` clones and regenerates the metadata files without embedding artifact URLs or cryptographic hashes.
+- Use `--repo001 <path>`, `--repocdn <path>`, `REPO_001_PATH`, or `REPO_CDN_PATH` when source clones are elsewhere.
+- Repositories are defined in `src/data/repos.ts`; add `detailsPath` for a dedicated page. Routine dataset, release, and skill updates should require a sync; showcase copy changes stay in content modules.
+- Showcase sample data and artwork live in `src/data/` and `public/`; components are split into page, preview, guide, card, and safe-image modules.
+- The Knowledge Base count is derived from `KnowledgeBase.kt` (18 entries in the current source); `docs/main` still says 19, so source code is the count authority until that documentation is updated.
 
 ## Verification
+- `npm run sync:content` — regenerate repository metadata from source clones
 - `npm run build` — TypeScript and Vite production build
 - `npm test` — 8 metadata, image fallback, route render, repo.cdn library, and responsive CSS tests using Vite SSR and Node's test runner
 - `npm audit --json` — dependency vulnerability check

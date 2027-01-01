@@ -6,6 +6,7 @@ import {
   repo001Meta,
   type PreviewTab,
 } from '../../data/repo001'
+import { repo001Content } from '../../data/repo001Content'
 import { HeroShowcaseCard, ItemShowcaseCard } from './ShowcaseCards'
 import SafeImage from '../SafeImage'
 
@@ -29,7 +30,7 @@ export default function AppPreview({ activeTab, onTabChange }: AppPreviewProps) 
           </div>
           <div className="phone-app-header">
             <span className="app-shield" aria-hidden="true">◆</span>
-            <strong>MLBB Plus</strong>
+            <strong>{repo001Meta.title}</strong>
             <span className="phone-patch">{repo001Meta.patch.version}</span>
           </div>
           <div className="phone-content">
@@ -64,17 +65,20 @@ function HomePreview() {
     <div className="phone-home">
       <div className="phone-section-heading">
         <span>EXPLORE</span>
-        <h3>Explore MLBB Plus</h3>
+        <h3>{repo001Content.home.title}</h3>
       </div>
       <div className="phone-explore-grid">
-        <div><strong>{repo001Meta.heroCount}</strong><span>Heroes</span><small>Stats, builds & matchups</small></div>
-        <div><strong>{repo001Meta.activeItemCount}</strong><span>Items</span><small>Build paths & usage</small></div>
-        <div><strong>{repo001Meta.patch.version}</strong><span>Patch</span><small>Notes & highlights</small></div>
-        <div><strong>{repo001Meta.knowledgeBaseCount}</strong><span>Knowledge Base</span><small>Plain-language guides</small></div>
+        {repo001Content.home.cards.map((card) => (
+          <div key={card.label}>
+            <strong>{card.value}</strong>
+            <span>{card.label}</span>
+            <small>{card.description}</small>
+          </div>
+        ))}
       </div>
       <div className="phone-launch-dock">
-        <span>Ready — Roam</span>
-        <span className="phone-launch-button">Launch Widget</span>
+        <span>{repo001Content.home.launchContext}</span>
+        <span className="phone-launch-button">{repo001Content.home.launchLabel}</span>
       </div>
     </div>
   )
@@ -83,8 +87,11 @@ function HomePreview() {
 function HeroesPreview() {
   return (
     <div className="phone-list-preview">
-      <div className="phone-search" aria-hidden="true">Search heroes by name or role</div>
-      <div className="phone-toolbar"><span>Recommended</span><span>Grid / List</span></div>
+      <div className="phone-search" aria-hidden="true">{repo001Content.heroesPreview.search}</div>
+      <div className="phone-toolbar">
+        <span>{repo001Content.heroesPreview.sort}</span>
+        <span>{repo001Content.heroesPreview.layout}</span>
+      </div>
       <ul className="showcase-card-list phone-card-list">
         {repo001Heroes.slice(0, 2).map((hero) => (
           <HeroShowcaseCard key={hero.id} hero={hero} />
@@ -97,8 +104,11 @@ function HeroesPreview() {
 function ItemsPreview() {
   return (
     <div className="phone-list-preview">
-      <div className="phone-search" aria-hidden="true">Search items by name or category</div>
-      <div className="phone-toolbar"><span>All categories</span><span>Price</span></div>
+      <div className="phone-search" aria-hidden="true">{repo001Content.itemsPreview.search}</div>
+      <div className="phone-toolbar">
+        <span>{repo001Content.itemsPreview.category}</span>
+        <span>{repo001Content.itemsPreview.sort}</span>
+      </div>
       <ul className="showcase-card-list phone-card-list">
         {repo001Items.slice(0, 2).map((item) => (
           <ItemShowcaseCard key={item.id} item={item} />
@@ -117,20 +127,21 @@ function PatchPreview() {
         <p>{repo001Meta.patch.server} · {repo001Meta.patch.season}</p>
       </div>
       <ul className="phone-patch-list">
-        <li><strong>Heroes</strong><span>Balance and revamp highlights</span></li>
-        <li><strong>Items</strong><span>Equipment and build changes</span></li>
-        <li><strong>Battlefield</strong><span>Mechanics and system notes</span></li>
+        {repo001Content.patchPreview.items.map((item) => (
+          <li key={item.title}><strong>{item.title}</strong><span>{item.description}</span></li>
+        ))}
       </ul>
     </div>
   )
 }
 
 function GuidePreview() {
+  const guide = repo001Content.guide
   return (
     <div className="phone-guide-preview">
       <div className="phone-guide-header">
-        <div><span>ROAM GUIDE</span><strong>Initiator</strong></div>
-        <span className="phone-objective">T 02:30</span>
+        <div><span>{guide.roleLabel}</span><strong>{guide.plan}</strong></div>
+        <span className="phone-objective">{guide.objective}</span>
       </div>
       <div className="phone-lane-ring">
         {guideLanes.map((lane) => (
@@ -141,7 +152,7 @@ function GuidePreview() {
           </div>
         ))}
       </div>
-      <div className="phone-guide-step"><span>02:00</span><p>Clear the first wave and secure vision.</p></div>
+      <div className="phone-guide-step"><span>{guide.stepTime}</span><p>{guide.step}</p></div>
     </div>
   )
 }

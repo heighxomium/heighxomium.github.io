@@ -305,27 +305,42 @@ export const repoCdnSkills: CdnSkill[] = [
 ]
 
 export const repoCdnMeta = {
-  name: 'repo.cdn',
-  title: 'repo.cdn',
-  description: 'A release distribution and discoverable agent-skill library for heighxomium projects, with versioned Android artifacts and focused engineering guidance.',
-  url: 'https://github.com/heighxomium/repo.cdn',
-  releasesUrl: 'https://github.com/heighxomium/repo.cdn/releases',
-  detailsPath: '/repos/repo.cdn',
-  skillCount: repoCdnSkills.length,
-  releaseCount: 1,
-  minSdk: 29,
-  targetSdk: 36,
-  release: {
-    tag: 'r1.v.2026.1227.90.52132021615',
-    versionName: 'v.2026.1227.90.52132021615',
-    versionCode: 261227090,
-    sourceCommit: '57a2133de697e2afb628ac65badfbd7ff323baf4',
-    sourceRepository: 'repo.001',
-    primarySource: 'github',
-    schemaVersion: 1,
-    rollbackKeepPrevious: true,
-    rollbackMaxRetries: 3,
-    releaseNotesAvailable: false,
-    fallbackSourceCount: 0,
-  },
+  "name": "repo.cdn",
+  "title": "repo.cdn",
+  "description": "A release distribution and discoverable agent-skill library for heighxomium projects, with versioned Android artifacts and focused engineering guidance.",
+  "url": "https://github.com/heighxomium/repo.cdn",
+  "releasesUrl": "https://github.com/heighxomium/repo.cdn/releases",
+  "detailsPath": "/repos/repo.cdn",
+  "language": "Markdown / JSON",
+  "topics": [
+    "releases",
+    "agent-skills",
+    "ci-cd",
+    "android"
+  ],
+  "featured": false,
+  "skillCount": 48,
+  "releaseCount": 1,
+  "releasePaths": [
+    "repo.001",
+    "repo.002"
+  ],
+  "placeholderReleasePaths": [
+    "repo.002"
+  ],
+  "minSdk": 29,
+  "targetSdk": 36,
+  "release": {
+    "tag": "r1.v.2026.1227.90.52132021615",
+    "versionName": "v.2026.1227.90.52132021615",
+    "versionCode": 261227090,
+    "sourceCommit": "57a2133de697e2afb628ac65badfbd7ff323baf4",
+    "sourceRepository": "repo.001",
+    "primarySource": "github",
+    "schemaVersion": 1,
+    "rollbackKeepPrevious": true,
+    "rollbackMaxRetries": 3,
+    "releaseNotesAvailable": false,
+    "fallbackSourceCount": 0
+  }
 } as const

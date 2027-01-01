@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { guideLanes } from '../../data/repo001'
+import { repo001Content } from '../../data/repo001Content'
 import SafeImage from '../SafeImage'
 
 type GuideMode = 'full' | 'simplified' | 'mini'
@@ -11,10 +12,13 @@ const modes: { id: GuideMode; label: string }[] = [
 ]
 
 const roles = guideLanes.map((lane) => lane.name)
+const guide = repo001Content.guide
 
 export default function GuideWidget() {
   const [mode, setMode] = useState<GuideMode>('full')
-  const [selectedRole, setSelectedRole] = useState('Roam')
+  const [selectedRole, setSelectedRole] = useState(
+    guideLanes.find((lane) => lane.id === 'roam')?.name ?? guideLanes[0].name,
+  )
 
   return (
     <div className="guide-widget">
@@ -44,18 +48,18 @@ export default function GuideWidget() {
       ) : (
         <div className={`guide-card ${mode}`}>
           <div className="guide-card-header">
-            <div><span>{selectedRole} guide</span><strong>Initiator</strong></div>
-            <span className="guide-objective">T 02:30</span>
+            <div><span>{selectedRole} guide</span><strong>{guide.plan}</strong></div>
+            <span className="guide-objective">{guide.objective}</span>
           </div>
           {mode === 'full' && (
             <>
               <div className="guide-timer-row">
-                <span>Turtle <strong>02:30</strong></span>
-                <span>Lord <strong>04:00</strong></span>
+                <span>Turtle <strong>{guide.turtle}</strong></span>
+                <span>Lord <strong>{guide.lord}</strong></span>
               </div>
               <div className="guide-step">
-                <span>02:00</span>
-                <p>Clear the first wave and secure vision.</p>
+                <span>{guide.stepTime}</span>
+                <p>{guide.step}</p>
               </div>
               <div className="guide-lane-list">
                 {guideLanes.map((lane) => (
@@ -70,7 +74,7 @@ export default function GuideWidget() {
           )}
         </div>
       )}
-      <p className="guide-widget-note">Illustrative overlay preview · Full, Simplified and Mini modes</p>
+      <p className="guide-widget-note">{guide.note}</p>
     </div>
   )
 }
