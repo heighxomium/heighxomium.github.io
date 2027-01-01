@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRightIcon } from 'lucide-react'
 import type { Repo } from '@/data/repos'
 import { ExpandableCard } from '@/components/velora/expandable-card'
+import { Button } from '@/components/ui/button'
 
 export function RepoCard({ repo }: { repo: Repo }) {
   const monogram = repo.name.replace(/[^a-z0-9]/gi, '').slice(0, 2).toUpperCase()
@@ -26,9 +27,11 @@ export function RepoCard({ repo }: { repo: Repo }) {
           {repo.topics.map((topic) => <span key={topic} className="rounded-full bg-muted px-3 py-1 text-xs">{topic}</span>)}
         </div>
         {repo.detailsPath ? (
-          <Link href={repo.detailsPath} className="inline-flex min-h-10 items-center gap-2 font-medium text-primary hover:underline">
-            {actionLabel} <ArrowRightIcon aria-hidden className="size-4" />
-          </Link>
+          <Button variant="outline" size="sm" className="h-10 rounded-full px-4" asChild>
+            <Link href={repo.detailsPath}>
+              {actionLabel} <ArrowRightIcon aria-hidden className="size-4" />
+            </Link>
+          </Button>
         ) : (
           <span className="text-sm">{actionLabel}</span>
         )}
