@@ -6,6 +6,17 @@
   --app-surface: #f2f4f7;
   --app-border: #d0d5dd;
   --app-secondary: #667085;
+  --phone-bg: #f8fafc;
+}
+
+:root[data-theme='dark'] {
+  --app-gold: #f3c969;
+  --app-gold-dark: #ffd166;
+  --app-card: #111c30;
+  --app-surface: #182338;
+  --app-border: #2b3a52;
+  --app-secondary: #a1b0c5;
+  --phone-bg: #0f172a;
 }
 
 .repo-detail-hero {
@@ -71,12 +82,12 @@
 }
 
 .button-primary {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #ffffff;
 }
 
 .button-primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-solid-hover);
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -149,17 +160,9 @@
   margin-bottom: 14px;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 0 4px rgba(22, 133, 107, 0.12);
-}
-
 .phone-shell {
   padding: 8px;
-  border: 1px solid #c5d1e0;
+  border: 1px solid var(--border-strong);
   border-radius: 30px;
   background: #101828;
   box-shadow: 0 20px 45px rgba(16, 24, 40, 0.16);
@@ -172,7 +175,7 @@
   overflow: hidden;
   border: 1px solid var(--app-border);
   border-radius: 23px;
-  background: #f8fafc;
+  background: var(--phone-bg);
   color: var(--text);
 }
 
@@ -333,7 +336,7 @@
 
 .phone-launch-button {
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #ffffff;
   font-weight: 700;
   padding: 9px 12px;
@@ -994,8 +997,8 @@
 
 .repo-detail-cta {
   padding: clamp(36px, 6vw, 56px) 0;
-  background: #101828;
-  color: #ffffff;
+  background: var(--panel);
+  color: var(--panel-text);
 }
 
 .repo-detail-cta .container {
@@ -1006,13 +1009,13 @@
 }
 
 .repo-detail-cta h2 {
-  color: #ffffff;
+  color: var(--panel-text);
   font-size: clamp(1.5rem, 3vw, 2rem);
   letter-spacing: -0.03em;
 }
 
 .repo-detail-cta p {
-  color: #b8c4d8;
+  color: var(--panel-muted);
   margin-top: 6px;
 }
 
@@ -1136,4 +1139,19 @@
   .feature-card {
     padding: 20px;
   }
+}
+
+:root[data-theme='dark'] .phone-patch-cover,
+:root[data-theme='dark'] .phone-objective,
+:root[data-theme='dark'] .guide-objective {
+  border-color: var(--border-strong);
+}
+
+:root[data-theme='dark'] .patch-showcase {
+  border-color: #5c4a26;
+  background: #2b2418;
+}
+
+:root[data-theme='dark'] .patch-showcase h3 {
+  color: #f3c969;
 }

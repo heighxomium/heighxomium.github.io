@@ -1,12 +1,14 @@
 import { Link } from 'react-router'
+import { organization } from '../data/organization'
+import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link to="/" className="logo" aria-label="heighxomium home">
+        <Link to="/" className="logo" aria-label={`${organization.name} home`}>
           <span className="logo-mark" aria-hidden="true">h</span>
-          <span>heighxomium</span>
+          <span>{organization.name}</span>
         </Link>
         <nav className="nav" aria-label="Main navigation">
           <Link to="/?section=overview">Overview</Link>
@@ -19,6 +21,7 @@ export default function Header() {
           >
             GitHub <span aria-hidden="true">↗</span>
           </a>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

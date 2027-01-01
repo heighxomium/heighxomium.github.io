@@ -4,6 +4,7 @@ import type { Repo } from '../data/repos'
 export default function RepoCard({ repo }: { repo: Repo }) {
   const monogram = repo.name.replace(/[^a-z0-9]/gi, '').slice(0, 2).toUpperCase()
   const actionLabel = repo.detailsPath ? 'View showcase' : 'View on GitHub'
+  const actionIcon = repo.detailsPath ? '→' : '↗'
   const content = (
     <>
       <div className="repo-card-header">
@@ -19,7 +20,7 @@ export default function RepoCard({ repo }: { repo: Repo }) {
         ))}
       </div>
       <span className="repo-card-action">
-        {actionLabel} <span aria-hidden="true">→</span>
+        {actionLabel} <span aria-hidden="true">{actionIcon}</span>
       </span>
     </>
   )

@@ -9,15 +9,53 @@
   margin: 0 auto;
 }
 
+.carousel-frame {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: #101828;
+  box-shadow: var(--shadow);
+}
+
+.carousel-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid #2b3a52;
+  background: #1c2940;
+  color: #b8c4d8;
+}
+
+.carousel-browser-dots {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.carousel-browser-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52647e;
+}
+
+.carousel-browser-label {
+  overflow: hidden;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .carousel-viewport {
   display: grid;
   place-items: center;
   min-height: 320px;
   overflow: hidden;
-  border: 1px solid #c5d1e0;
-  border-radius: 16px;
   background: #101828;
-  box-shadow: var(--shadow);
+  touch-action: pan-y;
 }
 
 .carousel-image {
@@ -54,6 +92,7 @@
   color: var(--text-muted);
   font-size: 0.88rem;
   text-align: center;
+  text-wrap: pretty;
 }
 
 .carousel-dots {
@@ -88,8 +127,8 @@
 }
 
 .carousel-dots button.active {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
   color: #ffffff;
 }
 
@@ -110,9 +149,12 @@
 }
 
 @media (max-width: 480px) {
+  .carousel-frame {
+    border-radius: 12px;
+  }
+
   .carousel-viewport {
     min-height: 240px;
-    border-radius: 12px;
   }
 
   .carousel-image {

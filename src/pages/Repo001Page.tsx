@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import AppPreview from '../components/repo001/AppPreview'
+import DetailDisclosure from '../components/DetailDisclosure'
 import GuideWidget from '../components/repo001/GuideWidget'
 import ImageCarousel from '../components/repo001/ImageCarousel'
 import SafeImage from '../components/SafeImage'
@@ -78,9 +79,11 @@ export default function Repo001Page() {
                 <span className="feature-number">0{index + 1}</span>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>
-                <ul className="feature-points">
-                  {feature.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
+                <DetailDisclosure title="What’s included">
+                  <ul className="feature-points">
+                    {feature.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </DetailDisclosure>
                 <button type="button" className="text-button" onClick={() => showPreview(feature.tab)}>
                   {feature.previewLabel} →
                 </button>
@@ -119,22 +122,26 @@ export default function Repo001Page() {
                 <h3>{sections.heroPanel.title}</h3><span>{repo001Meta.heroCount} heroes</span>
               </div>
               <p>{sections.heroPanel.description}</p>
-              <ul className="detail-tab-list">
-                {sections.heroPanel.tabs.map((tab) => (
-                  <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
-                ))}
-              </ul>
+              <DetailDisclosure title={`Explore ${sections.heroPanel.title.toLowerCase()}`}>
+                <ul className="detail-tab-list">
+                  {sections.heroPanel.tabs.map((tab) => (
+                    <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
+                  ))}
+                </ul>
+              </DetailDisclosure>
             </div>
             <div className="reference-panel">
               <div className="reference-panel-header">
                 <h3>{sections.itemPanel.title}</h3><span>{repo001Meta.activeItemCount} active items</span>
               </div>
               <p>{sections.itemPanel.description}</p>
-              <ul className="detail-tab-list">
-                {sections.itemPanel.tabs.map((tab) => (
-                  <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
-                ))}
-              </ul>
+              <DetailDisclosure title={`Explore ${sections.itemPanel.title.toLowerCase()}`}>
+                <ul className="detail-tab-list">
+                  {sections.itemPanel.tabs.map((tab) => (
+                    <li key={tab.title}><strong>{tab.title}</strong><span>{tab.description}</span></li>
+                  ))}
+                </ul>
+              </DetailDisclosure>
             </div>
           </div>
           <div className="patch-showcase provenance-panel">

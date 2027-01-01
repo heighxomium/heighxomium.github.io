@@ -1,10 +1,12 @@
+import { organization } from '../data/organization'
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
         <div>
-          <span className="footer-brand">heighxomium</span>
-          <p>Open source software, built with purpose.</p>
+          <span className="footer-brand">{organization.name}</span>
+          <p>{organization.tagline}</p>
         </div>
         <a
           href="https://github.com/heighxomium"
@@ -13,7 +15,7 @@ export default function Footer() {
         >
           GitHub <span aria-hidden="true">↗</span>
         </a>
-        <p className="footer-copy">© {new Date().getFullYear()} heighxomium</p>
+        <p className="footer-copy">© {new Date().getFullYear()} {organization.name}</p>
       </div>
     </footer>
   )

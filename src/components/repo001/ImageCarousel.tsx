@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { Repo001CarouselSlide } from '../../data/repo001Carousel'
 import { repo001Content } from '../../data/repo001Content'
 import SafeImage from '../SafeImage'
@@ -9,6 +9,7 @@ interface ImageCarouselProps {
 
 export default function ImageCarousel({ slides }: ImageCarouselProps) {
   const [index, setIndex] = useState(0)
+  const startX = useRef<number | null>(null)
   const copy = repo001Content.carousel
   const currentIndex = slides.length ? Math.min(index, slides.length - 1) : 0
   const currentSlide = slides[currentIndex]
@@ -27,11 +28,34 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
       showPrevious()
-    }
-    if (event.key === 'ArrowRight') {
+    } else if (event.key === 'ArrowRight') {
       event.preventDefault()
       showNext()
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      setIndex(0)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      setIndex(slides.length - 1)
     }
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === 'mouse') return
+    startX.current = event.clientX
+  }
+
+  function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (startX.current === null) return
+    const distance = event.clientX - startX.current
+    startX.current = null
+    if (Math.abs(distance) < 40) return
+    if (distance < 0) showNext()
+    else showPrevious()
+  }
+
+  function handlePointerCancel() {
+    startX.current = null
   }
 
   return (
@@ -42,22 +66,36 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
         <p className="section-subtitle">{copy.description}</p>
         {currentSlide ? (
           <div className="image-carousel" role="region" aria-roledescription="carousel" aria-label={copy.ariaLabel}>
-            <div
-              className="carousel-viewport"
-              role="group"
-              tabIndex={0}
-              onKeyDown={handleKeyDown}
-              aria-label={copy.keyboardLabel}
-            >
-              <SafeImage
-                key={currentSlide.src}
-                className="carousel-image"
-                src={currentSlide.src}
-                alt={currentSlide.alt}
-                fallbackLabel={currentSlide.caption}
-                loading="lazy"
-                decoding="async"
-              />
+            <div className="carousel-frame">
+              <div className="carousel-browser-bar" aria-hidden="true">
+                <span className="carousel-browser-dots">
+                  <span className="carousel-browser-dot" />
+                  <span className="carousel-browser-dot" />
+                  <span className="carousel-browser-dot" />
+                </span>
+                <span className="carousel-browser-label">{copy.ariaLabel}</span>
+              </div>
+              <div
+                className="carousel-viewport"
+                role="group"
+                tabIndex={0}
+                onKeyDown={handleKeyDown}
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                aria-label={copy.keyboardLabel}
+                aria-keyshortcuts="ArrowLeft ArrowRight Home End"
+              >
+                <SafeImage
+                  key={currentSlide.src}
+                  className="carousel-image"
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  fallbackLabel={currentSlide.caption}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
             <div className="carousel-controls">
               <button type="button" className="button button-secondary" onClick={showPrevious} disabled={!hasPrevious}>

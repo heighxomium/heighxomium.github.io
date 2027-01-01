@@ -1,0 +1,25 @@
+export const organization = {
+  name: 'heighxomium',
+  tagline: 'Open source software, built with purpose.',
+  description: 'builds open source software for developers and enthusiasts, from Android applications to developer tools.',
+  focus: 'Android & developer tools',
+  hero: {
+    eyebrow: 'Organization overview',
+    title: 'Open source.',
+    titleAccent: 'Built with purpose.',
+    primaryAction: 'Explore repositories',
+    secondaryAction: 'GitHub organization',
+  },
+  principles: {
+    eyebrow: 'Our principles',
+    title: 'How we build',
+    note: 'Five principles guide every project, from the first commit to the next release.',
+    values: [
+      { name: 'Efficient', description: 'Purposeful tools that reduce friction.' },
+      { name: 'Robust', description: 'Reliable foundations, not quick fixes.' },
+      { name: 'Future proof', description: 'Extensible decisions that age well.' },
+      { name: 'Flexible', description: 'Adaptable systems for different needs.' },
+      { name: 'Quality', description: 'Care in every detail and interaction.' },
+    ],
+  },
+} as const
