@@ -23,7 +23,9 @@ export function RepositoryHero({ eyebrow, title, description, stats, secondaryHr
       <GridPattern width={48} height={48} aria-hidden className="fill-transparent stroke-border/60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
       <div className={`relative mx-auto grid max-w-7xl items-center gap-14 ${children ? 'lg:grid-cols-2 lg:gap-20' : 'lg:grid-cols-1'}`}>
         <div>
-          <Link href="/#repositories" className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">← All repositories</Link>
+          <Button variant="outline" size="sm" className="h-11 rounded-full px-4" asChild>
+            <Link href="/#repositories">← All repositories</Link>
+          </Button>
           <p className="mt-6 text-sm font-medium text-primary">{eyebrow}</p>
           <h1 className="mt-4 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">{description}</p>
