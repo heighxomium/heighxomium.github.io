@@ -13,10 +13,12 @@ interface RepositoryHeroProps {
   stats: { label: string; value: string | number }[]
   secondaryHref: string
   secondaryLabel: string
+  tertiaryHref?: string
+  tertiaryLabel?: string
   children?: React.ReactNode
 }
 
-export function RepositoryHero({ eyebrow, title, description, stats, secondaryHref, secondaryLabel, children }: RepositoryHeroProps) {
+export function RepositoryHero({ eyebrow, title, description, stats, secondaryHref, secondaryLabel, tertiaryHref, tertiaryLabel, children }: RepositoryHeroProps) {
   return (
     <section className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pb-28 sm:pt-40">
       <AuroraBackground intensity="subtle" />
@@ -30,10 +32,15 @@ export function RepositoryHero({ eyebrow, title, description, stats, secondaryHr
           <h1 className="mt-4 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">{description}</p>
           <BlurFade delay={0.15}>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className={`mt-8 flex gap-3 ${tertiaryHref && tertiaryLabel ? 'flex-col items-start' : 'flex-wrap'}`}>
               <Button variant="outline" size="lg" className="h-12 rounded-full px-6" asChild>
                 <Link href={secondaryHref}>{secondaryLabel} <ArrowRightIcon aria-hidden /></Link>
               </Button>
+              {tertiaryHref && tertiaryLabel && (
+                <Button variant="outline" size="lg" className="h-12 rounded-full px-6" asChild>
+                  <a href={tertiaryHref}>{tertiaryLabel}</a>
+                </Button>
+              )}
             </div>
           </BlurFade>
           <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">

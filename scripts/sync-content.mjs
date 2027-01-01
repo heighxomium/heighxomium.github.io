@@ -55,8 +55,6 @@ const repo001Meta = {
     season: patch.season,
   },
 }
-write('src/data/repo001Meta.ts', `export const repo001Meta = ${JSON.stringify(repo001Meta, null, 2)} as const\n`)
-
 const carouselRoot = path.join(root, 'public/repo-001/carousel')
 const carouselExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'])
 const carouselManifestPath = path.join(carouselRoot, 'manifest.json')
@@ -195,7 +193,13 @@ const releases = fs.readdirSync(releasesRoot, { withFileTypes: true })
     if (!fs.existsSync(detailsRoot)) return null
     const detailFiles = fs.readdirSync(detailsRoot).filter((file) => file.endsWith('.json')).sort()
     if (!detailFiles.length) return null
-    const details = detailFiles.map((file) => readJson(path.join(detailsRoot, file))).sort((a, b) => b.versionCode - a.versionCode)[0]
+    const detail = detailFiles
+      .map((file) => ({ file, details: readJson(path.join(detailsRoot, file)) }))
+      .sort((a, b) => b.details.versionCode - a.details.versionCode)[0]
+    const details = detail.details
+    const releaseId = detail.file.replace(/\.details\.json$/, '')
+    const appPointer = path.join(releaseRoot, 'app', `${releaseId}.apk.url`)
+    const downloadUrl = fs.existsSync(appPointer) ? fs.readFileSync(appPointer, 'utf8').trim() : undefined
     const tagRoot = path.join(releaseRoot, 'latest.tag')
     const tagFile = fs.existsSync(tagRoot) ? fs.readdirSync(tagRoot).sort()[0] : undefined
     const sourceRoot = path.join(releaseRoot, 'source')
@@ -205,6 +209,7 @@ const releases = fs.readdirSync(releasesRoot, { withFileTypes: true })
     return {
       repository: entry.name,
       details,
+      downloadUrl,
       tag: tagFile ? fs.readFileSync(path.join(tagRoot, tagFile), 'utf8').trim() : details.versionName,
       source: sourceFile ? readJson(path.join(sourceRoot, sourceFile)) : {},
       notes: notesFile ? fs.readFileSync(path.join(notesRoot, notesFile), 'utf8') : '',
@@ -215,6 +220,12 @@ const releases = fs.readdirSync(releasesRoot, { withFileTypes: true })
 if (!releases.length) throw new Error('No published repo.cdn release metadata found')
 const latest = releases[0]
 const details = latest.details
+const repo001Release = releases.find((release) => release.repository === 'repo.001')
+if (!repo001Release?.downloadUrl?.startsWith('https://')) {
+  throw new Error('Expected a valid HTTPS APK pointer for repo.001 in repo.cdn')
+}
+repo001Meta.downloadUrl = repo001Release.downloadUrl
+write('src/data/repo001Meta.ts', `export const repo001Meta = ${JSON.stringify(repo001Meta, null, 2)} as const\n`)
 const releasePaths = fs.readdirSync(releasesRoot, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)

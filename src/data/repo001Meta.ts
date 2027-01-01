@@ -20,5 +20,6 @@ export const repo001Meta = {
     "title": "Popol and Kupa Revamp",
     "server": "Original Server",
     "season": "Season 42"
-  }
+  },
+  "downloadUrl": "https://github.com/heighxomium/repo.cdn/releases/download/r1.v.2026.1227.90.52132021615/app-release.apk"
 } as const
