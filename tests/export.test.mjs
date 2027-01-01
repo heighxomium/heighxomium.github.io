@@ -15,6 +15,7 @@ test('production export contains hashed assets and both repository routes', (con
   assert.match(home, /_next\/static\/chunks\//)
   assert.doesNotMatch(home, /\/src\/main\.tsx/)
   assert.match(home, /Repository showcase/)
+  assert.match(home, /repo-001\/card-background\.jpg/)
   assert.doesNotMatch(home, /Explore repositories/)
   assert.doesNotMatch(home, /Search repositories|Filter repositories by topic|Clear filters/)
   assert.doesNotMatch(home, /data-slot="browser-mockup"/)
