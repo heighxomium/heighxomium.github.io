@@ -25,7 +25,9 @@ test('production export contains hashed assets and both repository routes', (con
   }
 
   const repo001 = read('out/repos/repo.001/index.html')
-  const repo001ApkUrl = 'https://github.com/heighxomium/repo.cdn/releases/download/r1.v.2026.1227.90.52132021615/app-release.apk'
+  const repo001Meta = read('src/data/repo001Meta.ts')
+  const repo001ApkUrl = repo001Meta.match(/"downloadUrl": "([^"]+)"/)?.[1]
+  assert.ok(repo001ApkUrl)
   assert.match(repo001, /MLBB Plus/)
   assert.match(repo001, /data-slot="image-slider"/)
   assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)

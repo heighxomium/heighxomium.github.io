@@ -6,6 +6,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const carousel = read('src/data/repo001Carousel.ts')
 const content = read('src/data/repo001Content.ts')
 const cdn = read('src/data/repoCdn.ts')
+const meta = read('src/data/repo001Meta.ts')
 
 test('repository showcase data preserves all local carousel and feature images', () => {
   const carouselSources = [...carousel.matchAll(/"src": "([^"]+)"/g)].map((match) => match[1])
@@ -26,8 +27,10 @@ test('repo.cdn metadata covers the complete skill library without release secret
   const slugs = [...cdn.matchAll(/"slug": "/g)]
   assert.ok(skillCount > 0)
   assert.equal(slugs.length, skillCount)
+  assert.match(meta, /"downloadUrl": "https:\/\//)
   for (const key of ['apkUrl', 'apkSha256', 'signingCertSha256']) {
     assert.ok(!cdn.includes(key), key)
+    assert.ok(!meta.includes(key), key)
   }
 })
 

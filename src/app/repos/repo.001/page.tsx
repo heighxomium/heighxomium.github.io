@@ -35,7 +35,7 @@ export default function Repo001Page() {
         ]}
         secondaryHref="#features"
         secondaryLabel="Explore features"
-        tertiaryHref="https://github.com/heighxomium/repo.cdn/releases/download/r1.v.2026.1227.90.52132021615/app-release.apk"
+        tertiaryHref={repo001Meta.downloadUrl}
         tertiaryLabel="download"
       />
       <RepoCarousel />
