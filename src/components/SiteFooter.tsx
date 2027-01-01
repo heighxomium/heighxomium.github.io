@@ -16,8 +16,7 @@ export function SiteFooter() {
       title: 'Projects',
       links: repos.map((repo) => ({
         label: repo.name,
-        href: repo.detailsPath ?? repo.url,
-        external: !repo.detailsPath,
+        href: repo.detailsPath ?? '/#repositories',
       })),
     },
   ]
@@ -27,7 +26,6 @@ export function SiteFooter() {
       brand={organization.name}
       tagline={`${organization.tagline} ${repos.length} public projects.`}
       columns={columns}
-      githubUrl="https://github.com/heighxomium"
     />
   )
 }

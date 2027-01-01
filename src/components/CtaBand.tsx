@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRightIcon, CodeXmlIcon as GithubIcon } from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AuroraBackground } from '@/components/velora/aurora-background'
 import { Particles } from '@/components/velora/particles'
@@ -9,15 +9,10 @@ interface CtaBandProps {
   description: string
   href: string
   action: string
-  external?: boolean
 }
 
-export function CtaBand({ title, description, href, action, external = false }: CtaBandProps) {
-  const link = external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer">{action} <GithubIcon aria-hidden /></a>
-  ) : (
-    <Link href={href}>{action} <ArrowRightIcon aria-hidden /></Link>
-  )
+export function CtaBand({ title, description, href, action }: CtaBandProps) {
+  const link = <Link href={href}>{action} <ArrowRightIcon aria-hidden /></Link>
 
   return (
     <section className="relative isolate overflow-hidden px-6 py-20 sm:py-24">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -18,6 +18,7 @@ export interface SliderImage {
   src: string;
   /** Alternative text ("" when the image is purely decorative) */
   alt: string;
+  caption?: string;
 }
 
 interface ImageSliderProps extends React.HTMLAttributes<HTMLElement> {
@@ -33,6 +34,11 @@ interface ImageSliderProps extends React.HTMLAttributes<HTMLElement> {
   scrim?: boolean;
   /** Accessible name for the carousel region */
   label?: string;
+  previousLabel?: string;
+  nextLabel?: string;
+  goToLabel?: string;
+  slideNavigationLabel?: string;
+  keyboardLabel?: string;
 }
 
 const button =
@@ -50,10 +56,16 @@ export function ImageSlider({
   interval = 5000,
   scrim = true,
   label = "Image slider",
+  previousLabel = "Previous slide",
+  nextLabel = "Next slide",
+  goToLabel = "Go to slide",
+  slideNavigationLabel = "Slide navigation",
+  keyboardLabel,
   className,
   ...props
 }: ImageSliderProps) {
   const ref = useRef<HTMLElement>(null);
+  const descriptionId = useId();
   const startX = useRef<number | null>(null);
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const reduced = !!useReducedMotion() && hydrated;
@@ -104,9 +116,12 @@ export function ImageSlider({
       ref={ref}
       aria-roledescription="carousel"
       aria-label={label}
+      aria-describedby={keyboardLabel ? descriptionId : undefined}
+      aria-keyshortcuts="ArrowLeft ArrowRight Home End"
       data-slot="image-slider"
       className={cn("relative isolate h-96 w-full touch-pan-y overflow-hidden bg-muted text-white", className)}
     >
+      {keyboardLabel && <p id={descriptionId} className="sr-only">{keyboardLabel}</p>}
       {/* display: contents — leaves the consumer's handlers on <section> alone */}
       <div
         className="contents"
@@ -165,6 +180,12 @@ export function ImageSlider({
           </AnimatePresence>
         </div>
 
+        {image?.caption && (
+          <p className="pointer-events-none absolute inset-x-4 bottom-16 z-10 text-sm font-medium text-white drop-shadow-md">
+            {image.caption}
+          </p>
+        )}
+
         {scrim && (
           <div aria-hidden className="pointer-events-none absolute inset-0 z-2 bg-linear-to-t from-black/70 via-black/25 to-black/10" />
         )}
@@ -177,19 +198,19 @@ export function ImageSlider({
               <button
                 key={d}
                 type="button"
-                aria-label={d < 0 ? "Previous slide" : "Next slide"}
+                aria-label={d < 0 ? previousLabel : nextLabel}
                 onClick={() => go(d)}
                 className={cn(button, "absolute top-1/2 z-20 -translate-y-1/2", d < 0 ? "left-3 sm:left-4" : "right-3 sm:right-4")}
               >
                 <Icon d={d < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
               </button>
             ))}
-            <div className="pointer-events-none absolute inset-x-16 bottom-5 z-20 flex flex-wrap items-center justify-center gap-1">
+            <div role="group" aria-label={slideNavigationLabel} className="pointer-events-none absolute inset-x-16 bottom-5 z-20 flex flex-wrap items-center justify-center gap-1">
               {images.map((_, i) => (
                 <button
                   key={i}
                   type="button"
-                  aria-label={`Go to slide ${i + 1}`}
+                  aria-label={`${goToLabel} ${i + 1}`}
                   aria-current={i === index || undefined}
                   onClick={() => setIndex(i)}
                   className="pointer-events-auto grid h-6 min-w-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white"

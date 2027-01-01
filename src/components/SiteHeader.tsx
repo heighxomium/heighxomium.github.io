@@ -2,8 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { CodeXmlIcon as GithubIcon } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { ResizableNavbar } from '@/components/velora/resizable-navbar'
 import { ThemeSwitcher } from '@/components/ThemeSwitcher'
 
@@ -29,16 +27,7 @@ export function SiteHeader() {
           <span>heighxomium</span>
         </Link>
       }
-      cta={
-        <div className="flex items-center gap-2">
-          <ThemeSwitcher />
-          <Button variant="ghost" size="sm" className="rounded-full" asChild>
-            <a href="https://github.com/heighxomium" target="_blank" rel="noopener noreferrer">
-              GitHub <GithubIcon aria-hidden />
-            </a>
-          </Button>
-        </div>
-      }
+      cta={<ThemeSwitcher />}
     />
   )
 }

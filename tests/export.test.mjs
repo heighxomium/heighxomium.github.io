@@ -16,6 +16,9 @@ test('production export contains hashed assets and both repository routes', (con
   assert.doesNotMatch(home, /\/src\/main\.tsx/)
   assert.match(home, /Repository showcase/)
   assert.match(home, /Our principles/)
+  for (const value of ['Efficient', 'Robust', 'Future proof', 'Flexible', 'Quality']) {
+    assert.match(home, new RegExp(value))
+  }
 
   for (const route of ['repos/repo.001/index.html', 'repos/repo.cdn/index.html']) {
     assert.ok(existsSync(new URL(`../out/${route}`, import.meta.url)), route)
@@ -24,9 +27,23 @@ test('production export contains hashed assets and both repository routes', (con
   const repo001 = read('out/repos/repo.001/index.html')
   assert.match(repo001, /MLBB Plus/)
   assert.match(repo001, /data-slot="image-slider"/)
-  assert.match(repo001, /Interactive app preview|Select a screen/)
+  assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
+  assert.doesNotMatch(repo001, /Explore the source|See the app, datasets/)
+  assert.match(repo001, /Hero explorer/)
+  assert.match(repo001, /About MLBB Plus/)
+  assert.match(repo001, /Use left and right arrow keys to change screenshots/)
+  assert.match(repo001, /aria-label="Previous screenshot"/)
+  for (const image of ['heroes', 'items', 'patch', 'game-draft']) {
+    assert.match(repo001, new RegExp(`background-image:[^>]*repo-001/carousel/${image}\.jpg`))
+  }
+  assert.doesNotMatch(repo001, /<img[^>]+repo-001\/carousel\/(?:heroes|items|patch|game-draft)\.jpg/)
 
   const repoCdn = read('out/repos/repo.cdn/index.html')
   assert.match(repoCdn, /Full repository structure/)
   assert.match(repoCdn, /Search skills/)
+
+  for (const html of [home, repo001, repoCdn]) {
+    assert.doesNotMatch(html, /href="https?:\/\/[^"]*github\.com/i)
+    assert.doesNotMatch(html, /View on GitHub|GitHub organization|View skill|View release history/)
+  }
 })

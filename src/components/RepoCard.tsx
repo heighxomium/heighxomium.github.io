@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 import type { Repo } from '@/data/repos'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
 
 export function RepoCard({ repo }: { repo: Repo }) {
   const monogram = repo.name.replace(/[^a-z0-9]/gi, '').slice(0, 2).toUpperCase()
-  const actionLabel = repo.detailsPath ? 'View showcase' : 'View on GitHub'
+  const actionLabel = repo.detailsPath ? 'View showcase' : 'Showcase coming soon'
   const content = (
     <div className="flex h-full min-h-72 flex-col p-6">
       <div className="flex items-center justify-between gap-3">
@@ -19,7 +19,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
         {repo.topics.map((topic) => <span key={topic} className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{topic}</span>)}
       </div>
       <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-primary">
-        {actionLabel} {repo.detailsPath ? <ArrowRightIcon aria-hidden className="size-4" /> : <ArrowUpRightIcon aria-hidden className="size-4" />}
+        {actionLabel} {repo.detailsPath && <ArrowRightIcon aria-hidden className="size-4" />}
       </span>
     </div>
   )
@@ -29,7 +29,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
       {repo.detailsPath ? (
         <Link href={repo.detailsPath} aria-label={`${repo.name}: ${actionLabel}`} className="block h-full rounded-2xl">{content}</Link>
       ) : (
-        <a href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name}: ${actionLabel}`} className="block h-full rounded-2xl">{content}</a>
+        <div className="block h-full rounded-2xl">{content}</div>
       )}
     </SpotlightCard>
   )
