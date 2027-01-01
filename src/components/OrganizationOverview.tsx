@@ -53,7 +53,7 @@ export default function OrganizationOverview() {
             </div>
             <span>{repos.length}</span>
           </div>
-          {featuredRepo && featuredPath && (
+          {featuredRepo && featuredPath ? (
             <Link to={featuredPath} className="project-preview">
               <div className="project-preview-browser" aria-hidden="true">
                 <span className="project-preview-dot" />
@@ -74,6 +74,15 @@ export default function OrganizationOverview() {
                 View {featuredRepo.name} <span aria-hidden="true">→</span>
               </span>
             </Link>
+          ) : (
+            <a
+              href="https://github.com/heighxomium"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="overview-link"
+            >
+              Browse public repositories <span aria-hidden="true">↗</span>
+            </a>
           )}
           <p className="project-index-footer">
             <span className="status-dot" aria-hidden="true" />

@@ -50,12 +50,23 @@
 }
 
 .carousel-viewport {
-  display: grid;
-  place-items: center;
   min-height: 320px;
   overflow: hidden;
   background: #101828;
   touch-action: pan-y;
+}
+
+.carousel-swiper {
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.carousel-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.carousel-swiper .swiper-slide {
+  height: auto;
 }
 
 .carousel-image {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ImgHTMLAttributes } from 'react'
 import { getSafeImageSource } from '../utils/image'
 
@@ -9,6 +9,8 @@ type SafeImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
 
 export default function SafeImage({ src, fallbackLabel, onError, ...props }: SafeImageProps) {
   const [failed, setFailed] = useState(false)
+
+  useEffect(() => setFailed(false), [src])
 
   return (
     <img

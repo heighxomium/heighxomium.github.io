@@ -873,7 +873,7 @@ main {
   }
 
   .footer-inner > a {
-    min-height: 40px;
+    min-height: 48px;
   }
 
   .footer-copy {
@@ -941,7 +941,7 @@ main {
   display: block;
   width: 100%;
   height: 220px;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center top;
   background: var(--bg-soft);
 }

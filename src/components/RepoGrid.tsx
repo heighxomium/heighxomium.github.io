@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { repos } from '../data/repos'
 import { filterRepos } from '../utils/repos'
 import RepoCard from './RepoCard'
@@ -7,6 +7,10 @@ const sortedRepos = [...repos].sort((a, b) =>
   a.featured && !b.featured ? -1 : b.featured && !a.featured ? 1 : 0,
 )
 const topics = Array.from(new Set(repos.flatMap((repo) => repo.topics))).sort()
+
+function getScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
 
 export default function RepoGrid() {
   const gridRef = useRef<HTMLUListElement>(null)
@@ -28,8 +32,24 @@ export default function RepoGrid() {
     if (!grid) return
     grid.scrollBy({
       left: direction * grid.clientWidth * 0.8,
-      behavior: 'smooth',
+      behavior: getScrollBehavior(),
     })
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLUListElement>) {
+    if (!hasMultipleVisible) return
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      scrollRepositories(event.key === 'ArrowLeft' ? -1 : 1)
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      const grid = gridRef.current
+      if (!grid) return
+      grid.scrollTo({
+        left: event.key === 'Home' ? 0 : grid.scrollWidth,
+        behavior: getScrollBehavior(),
+      })
+    }
   }
 
   function clearFilters() {
@@ -115,7 +135,9 @@ export default function RepoGrid() {
             className="repo-grid"
             aria-label="Repository list"
             aria-describedby={hasMultipleVisible ? 'repo-scroll-hint' : undefined}
+            aria-keyshortcuts="ArrowLeft ArrowRight Home End"
             tabIndex={0}
+            onKeyDown={handleKeyDown}
           >
             {visibleRepos.map((repo) => (
               <li key={repo.name} className="repo-grid-item">
