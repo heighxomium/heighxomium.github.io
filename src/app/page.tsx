@@ -10,7 +10,6 @@ import { BrowserMockup } from '@/components/velora/browser-mockup'
 import { GridPattern } from '@/components/velora/grid-pattern'
 import { RepoShowcase } from '@/components/RepoShowcase'
 import { OrganizationValues } from '@/components/OrganizationValues'
-import { CtaBand } from '@/components/CtaBand'
 import SafeImage from '@/components/SafeImage'
 
 export default function HomePage() {
@@ -55,7 +54,6 @@ export default function HomePage() {
       </section>
       <RepoShowcase />
       <OrganizationValues />
-      <CtaBand title={organization.cta.title} description={organization.cta.description} href="#repositories" action={organization.cta.primaryAction} />
     </>
   )
 }
