@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import AppPreview from '../components/repo001/AppPreview'
 import GuideWidget from '../components/repo001/GuideWidget'
 import ImageCarousel from '../components/repo001/ImageCarousel'
+import SafeImage from '../components/SafeImage'
 import { repo001Meta, type PreviewTab } from '../data/repo001'
 import { repo001CarouselSlides } from '../data/repo001Carousel'
 import { repo001Content, repo001Features } from '../data/repo001Content'
@@ -66,6 +67,14 @@ export default function Repo001Page() {
           <ul className="feature-grid">
             {repo001Features.map((feature, index) => (
               <li key={feature.tab} className="feature-card">
+                <SafeImage
+                  className="feature-image"
+                  src={feature.image}
+                  alt={feature.imageAlt}
+                  fallbackLabel={feature.title}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="feature-number">0{index + 1}</span>
                 <h3>{feature.title}</h3>
                 <p>{feature.description}</p>

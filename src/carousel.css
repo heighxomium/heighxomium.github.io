@@ -16,7 +16,7 @@
 .carousel-image {
   display: block;
   width: 100%;
-  height: clamp(280px, 55vw, 560px);
+  height: clamp(360px, 65vw, 640px);
   object-fit: contain;
 }
 

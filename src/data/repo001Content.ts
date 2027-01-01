@@ -7,6 +7,8 @@ export interface Repo001Feature {
   description: string
   points: string[]
   previewLabel: string
+  image: string
+  imageAlt: string
 }
 
 export const repo001Features: Repo001Feature[] = [
@@ -16,6 +18,8 @@ export const repo001Features: Repo001Feature[] = [
     description: 'Find the right hero and understand the numbers behind the pick.',
     points: ['Search, filters, sorting and grid/list layouts', 'Win, pick and ban rates with trend context', 'Skills, builds, matchups and Academy data'],
     previewLabel: 'Preview Heroes',
+    image: 'repo-001/carousel/heroes.jpg',
+    imageAlt: 'Hero Explorer screenshot showing hero portraits, tiers, builds, and matchups',
   },
   {
     tab: 'items',
@@ -23,6 +27,8 @@ export const repo001Features: Repo001Feature[] = [
     description: 'Go from a shop item to its recipe, usage and hero links.',
     points: ['Category filters and price sorting', 'Build paths and measured build usage', 'Stats, passives and synergy links'],
     previewLabel: 'Preview Items',
+    image: 'repo-001/carousel/items.jpg',
+    imageAlt: 'Item Explorer screenshot showing item icons, prices, and build usage',
   },
   {
     tab: 'patch',
@@ -30,6 +36,8 @@ export const repo001Features: Repo001Feature[] = [
     description: 'Keep the reference library aligned with the current game patch.',
     points: ['Original and Advanced Server views', 'At-a-glance jumps and direct-change spotlights', 'Hero, item, battlefield and system notes'],
     previewLabel: 'Preview Patch',
+    image: 'repo-001/carousel/patch.jpg',
+    imageAlt: 'Patch Notes screenshot showing the Popol and Kupa revamp and hero changes',
   },
   {
     tab: 'guide',
@@ -37,6 +45,8 @@ export const repo001Features: Repo001Feature[] = [
     description: 'Keep timely guidance within reach without leaving the game.',
     points: ['Full, Simplified and Mini display modes', 'Objective timers, step plans and spell cooldowns', `Role-aware guides for ${repo001Meta.laneGuideCount} lanes`],
     previewLabel: 'Preview Guide',
+    image: 'repo-001/carousel/guide.jpg',
+    imageAlt: 'Floating guide screenshot showing controls over an in-game draft',
   },
 ]
 

@@ -59,6 +59,8 @@ write('src/data/repo001Meta.ts', `export const repo001Meta = ${JSON.stringify(re
 
 const carouselRoot = path.join(root, 'public/repo-001/carousel')
 const carouselExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'])
+const carouselManifestPath = path.join(carouselRoot, 'manifest.json')
+const carouselManifest = fs.existsSync(carouselManifestPath) ? readJson(carouselManifestPath) : {}
 const carouselFiles = fs.existsSync(carouselRoot)
   ? fs.readdirSync(carouselRoot, { withFileTypes: true })
     .filter((entry) => entry.isFile() && carouselExtensions.has(path.extname(entry.name).toLowerCase()))
@@ -72,10 +74,13 @@ const carouselSlides = carouselFiles.map((file) => {
     .replace(/\s+/g, ' ')
     .trim()
   const caption = label.replace(/\b\w/g, (character) => character.toUpperCase()) || 'In-game screenshot'
+  const metadata = carouselManifest?.[file] ?? {}
+  const alt = typeof metadata?.alt === 'string' && metadata.alt.trim() ? metadata.alt : caption
+  const slideCaption = typeof metadata?.caption === 'string' && metadata.caption.trim() ? metadata.caption : caption
   return {
     src: `repo-001/carousel/${encodeURIComponent(file)}`,
-    alt: caption,
-    caption,
+    alt,
+    caption: slideCaption,
   }
 })
 write('src/data/repo001Carousel.ts', `export interface Repo001CarouselSlide {

@@ -605,6 +605,17 @@
   color: var(--app-secondary);
 }
 
+.feature-image {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 28vw, 280px);
+  margin-bottom: 18px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: #08080d;
+  object-fit: contain;
+}
+
 .feature-points,
 .check-list {
   display: grid;
@@ -632,7 +643,7 @@
 
 .text-button {
   align-self: flex-start;
-  min-height: 44px;
+  min-height: 48px;
   margin-top: auto;
   padding: 8px 0;
   border: 0;
@@ -683,7 +694,7 @@
 }
 
 .guide-widget-toolbar select {
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 32px 8px 12px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
@@ -698,7 +709,7 @@
 }
 
 .guide-mode-controls button {
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 12px;
   border: 1px solid var(--app-border);
   border-radius: 999px;

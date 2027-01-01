@@ -1,0 +1,34 @@
+{
+  "builds.jpg": {
+    "alt": "Hero build recommendations with item icons and win rates by match length",
+    "caption": "Builds and win rates"
+  },
+  "guide.jpg": {
+    "alt": "Floating guide controls over an in-game hero draft",
+    "caption": "Floating guide overlay"
+  },
+  "heroes.jpg": {
+    "alt": "Hero Explorer grid with hero portraits, tiers, and win rates",
+    "caption": "Hero Explorer"
+  },
+  "home.jpg": {
+    "alt": "MLBB Plus home screen with repository shortcuts and Launch Widget",
+    "caption": "Home overview"
+  },
+  "items.jpg": {
+    "alt": "Item Explorer grid with item icons, prices, and build counts",
+    "caption": "Item Explorer"
+  },
+  "knowledge-base.jpg": {
+    "alt": "Knowledge Base list of MLBB mechanics guides",
+    "caption": "Knowledge Base"
+  },
+  "matchups.jpg": {
+    "alt": "Hero matchup screen showing synergies, counters, and win rates",
+    "caption": "Matchups and counters"
+  },
+  "patch.jpg": {
+    "alt": "Patch Notes spotlight showing a hero revamp and balance changes",
+    "caption": "Patch notes"
+  }
+}

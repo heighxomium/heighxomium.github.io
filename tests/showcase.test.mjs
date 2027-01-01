@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { after, test } from 'node:test'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
@@ -11,6 +12,8 @@ const server = await createServer({
 })
 
 const { repo001Meta, repo001Heroes, repo001Items, guideLanes } = await server.ssrLoadModule('/src/data/repo001.ts')
+const { repo001CarouselSlides } = await server.ssrLoadModule('/src/data/repo001Carousel.ts')
+const { repo001Features } = await server.ssrLoadModule('/src/data/repo001Content.ts')
 const { repoCdnMeta, repoCdnSkills, repoCdnCategories } = await server.ssrLoadModule('/src/data/repoCdn.ts')
 const { repos } = await server.ssrLoadModule('/src/data/repos.ts')
 const { getSafeImageSource } = await server.ssrLoadModule('/src/utils/image.ts')
@@ -53,6 +56,19 @@ test('image fallback preserves valid sources and creates a fallback on failure',
   const fallback = getSafeImageSource(source, true, 'Miya')
   assert.match(fallback, /^data:image\/svg\+xml/)
   assert.notEqual(fallback, source)
+})
+
+test('feature previews and carousel include accessible local images', () => {
+  for (const feature of repo001Features) {
+    assert.ok(feature.imageAlt)
+    assert.ok(existsSync(new URL(`../public/${feature.image}`, import.meta.url)))
+  }
+  assert.ok(repo001CarouselSlides.length > 0)
+  for (const slide of repo001CarouselSlides) {
+    assert.ok(slide.alt)
+    assert.ok(slide.caption)
+    assert.ok(existsSync(new URL(`../public/${slide.src}`, import.meta.url)))
+  }
 })
 
 test('image carousel renders empty and populated accessible states', () => {
@@ -109,7 +125,15 @@ test('repo.001 route renders the showcase and uses shared metadata', () => {
   )
   assert.ok(html.includes(repo001Meta.title))
   assert.match(html, /Interactive app preview/)
-  assert.match(html, /Screenshots coming soon/)
+  for (const feature of repo001Features) {
+    assert.ok(html.includes(feature.image))
+  }
+  if (repo001CarouselSlides.length) {
+    assert.match(html, /aria-roledescription="carousel"/)
+    assert.ok(html.includes(repo001CarouselSlides[0].alt))
+  } else {
+    assert.match(html, /Screenshots coming soon/)
+  }
   assert.match(html, /Guide display mode/)
   assert.ok(html.includes(String(repo001Meta.heroCount)))
   assert.ok(html.includes(repo001Meta.patch.version))
