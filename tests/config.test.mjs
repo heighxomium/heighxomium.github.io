@@ -33,6 +33,13 @@ test('repository discovery retains filtering, keyboard navigation, and reduced-m
   assert.match(showcase, /prefers-reduced-motion: reduce/)
 })
 
+test('repo.001 places app previews after the inside-app features', () => {
+  const page = read('src/app/repos/repo.001/page.tsx')
+  const featuresIndex = page.indexOf('<section id="features"')
+  const previewsIndex = page.indexOf('<RepoCarousel />')
+  assert.ok(featuresIndex >= 0 && previewsIndex > featuresIndex)
+})
+
 test('custom controls and sections use Velora or shadcn primitives', () => {
   const customFiles = [
     'src/components/RepoShowcase.tsx',
