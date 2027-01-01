@@ -1,0 +1,54 @@
+import Link from 'next/link'
+import { ArrowRightIcon, CodeXmlIcon as GithubIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { AuroraBackground } from '@/components/velora/aurora-background'
+import { BlurFade } from '@/components/velora/blur-fade'
+import { GridPattern } from '@/components/velora/grid-pattern'
+import { SpotlightCard } from '@/components/velora/spotlight-card'
+
+interface RepositoryHeroProps {
+  eyebrow: string
+  title: string
+  description: string
+  url: string
+  stats: { label: string; value: string | number }[]
+  secondaryHref: string
+  secondaryLabel: string
+  children: React.ReactNode
+}
+
+export function RepositoryHero({ eyebrow, title, description, url, stats, secondaryHref, secondaryLabel, children }: RepositoryHeroProps) {
+  return (
+    <section className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pb-28 sm:pt-40">
+      <AuroraBackground intensity="subtle" />
+      <GridPattern width={48} height={48} aria-hidden className="fill-transparent stroke-border/60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <Link href="/#repositories" className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">← All repositories</Link>
+          <p className="mt-6 text-sm font-medium text-primary">{eyebrow}</p>
+          <h1 className="mt-4 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{title}</h1>
+          <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">{description}</p>
+          <BlurFade delay={0.15}>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button size="lg" className="h-12 rounded-full px-6" asChild>
+                <a href={url} target="_blank" rel="noopener noreferrer"><GithubIcon aria-hidden /> View on GitHub</a>
+              </Button>
+              <Button variant="outline" size="lg" className="h-12 rounded-full px-6" asChild>
+                <Link href={secondaryHref}>{secondaryLabel} <ArrowRightIcon aria-hidden /></Link>
+              </Button>
+            </div>
+          </BlurFade>
+          <dl className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {stats.map((stat) => (
+              <SpotlightCard key={stat.label} className="rounded-xl p-4 backdrop-blur">
+                <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{stat.label}</dt>
+                <dd className="mt-1 text-xl font-semibold tracking-tight">{stat.value}</dd>
+              </SpotlightCard>
+            ))}
+          </dl>
+        </div>
+        <div className="flex justify-center lg:justify-end">{children}</div>
+      </div>
+    </section>
+  )
+}
