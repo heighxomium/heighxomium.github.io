@@ -35,7 +35,7 @@ export default function Repo001Page() {
         secondaryHref="#features"
         secondaryLabel="Explore features"
         tertiaryHref={repo001Meta.downloadUrl}
-        tertiaryLabel="download"
+        tertiaryLabel="Download"
       />
       <section id="features" className="scroll-mt-24 px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
