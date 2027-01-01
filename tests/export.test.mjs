@@ -35,4 +35,9 @@ test('production export contains hashed assets and both repository routes', (con
   const repoCdn = read('out/repos/repo.cdn/index.html')
   assert.match(repoCdn, /Full repository structure/)
   assert.match(repoCdn, /Search skills/)
+
+  for (const html of [home, repo001, repoCdn]) {
+    assert.doesNotMatch(html, /href="https?:\/\/[^"]*github\.com/i)
+    assert.doesNotMatch(html, /View on GitHub|GitHub organization|View skill|View release history/)
+  }
 })

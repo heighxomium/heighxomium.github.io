@@ -13,14 +13,12 @@ export const organization = {
     title: 'Find your next open source project.',
     description: 'Browse the organization’s public projects and open their showcases or source repositories.',
     primaryAction: 'Browse repositories',
-    secondaryAction: 'GitHub organization',
   },
   hero: {
     eyebrow: 'Organization overview',
     title: 'Open source.',
     titleAccent: 'Built with purpose.',
     primaryAction: 'Explore repositories',
-    secondaryAction: 'GitHub organization',
   },
   principles: {
     eyebrow: 'Our principles',

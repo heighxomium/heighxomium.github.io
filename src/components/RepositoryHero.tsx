@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRightIcon, CodeXmlIcon as GithubIcon } from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AuroraBackground } from '@/components/velora/aurora-background'
 import { BlurFade } from '@/components/velora/blur-fade'
@@ -10,14 +10,13 @@ interface RepositoryHeroProps {
   eyebrow: string
   title: string
   description: string
-  url: string
   stats: { label: string; value: string | number }[]
   secondaryHref: string
   secondaryLabel: string
   children?: React.ReactNode
 }
 
-export function RepositoryHero({ eyebrow, title, description, url, stats, secondaryHref, secondaryLabel, children }: RepositoryHeroProps) {
+export function RepositoryHero({ eyebrow, title, description, stats, secondaryHref, secondaryLabel, children }: RepositoryHeroProps) {
   return (
     <section className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pb-28 sm:pt-40">
       <AuroraBackground intensity="subtle" />
@@ -30,9 +29,6 @@ export function RepositoryHero({ eyebrow, title, description, url, stats, second
           <p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">{description}</p>
           <BlurFade delay={0.15}>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" className="h-12 rounded-full px-6" asChild>
-                <a href={url} target="_blank" rel="noopener noreferrer"><GithubIcon aria-hidden /> View on GitHub</a>
-              </Button>
               <Button variant="outline" size="lg" className="h-12 rounded-full px-6" asChild>
                 <Link href={secondaryHref}>{secondaryLabel} <ArrowRightIcon aria-hidden /></Link>
               </Button>

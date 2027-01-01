@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRightIcon, CodeXmlIcon as GithubIcon, SparklesIcon } from 'lucide-react'
+import { ArrowRightIcon, SparklesIcon } from 'lucide-react'
 import { organization } from '@/data/organization'
 import { repos } from '@/data/repos'
 import { Button } from '@/components/ui/button'
@@ -31,7 +31,6 @@ export default function HomePage() {
             <BlurFade delay={0.15}>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button size="lg" className="h-12 rounded-full px-6" asChild><Link href="#repositories">Explore repositories <ArrowRightIcon aria-hidden /></Link></Button>
-                <Button variant="outline" size="lg" className="h-12 rounded-full px-6" asChild><a href="https://github.com/heighxomium" target="_blank" rel="noopener noreferrer">GitHub organization <GithubIcon aria-hidden /></a></Button>
               </div>
             </BlurFade>
             <dl className="mt-10 flex flex-wrap gap-8">
@@ -41,7 +40,7 @@ export default function HomePage() {
           </div>
           <div className="relative mx-auto w-full max-w-lg">
             <div aria-hidden className="absolute -inset-6 -z-10 rounded-full bg-brand/10 blur-3xl" />
-            <BrowserMockup url="github.com/heighxomium/repo.001" className="relative">
+            <BrowserMockup url="heighxomium.github.io/repos/repo.001" className="relative">
               <SafeImage src={organization.featuredProject.image} alt={organization.featuredProject.imageAlt} fallbackLabel={featuredRepo.name} className="h-80 w-full bg-muted object-contain sm:h-96" />
             </BrowserMockup>
             {featuredRepo.detailsPath && <Link href={featuredRepo.detailsPath} className="mt-4 flex min-h-12 items-center justify-between rounded-xl border bg-card/80 px-4 text-sm font-medium backdrop-blur transition-colors hover:border-primary">View {featuredRepo.name}<ArrowRightIcon aria-hidden className="size-4 text-primary" /></Link>}

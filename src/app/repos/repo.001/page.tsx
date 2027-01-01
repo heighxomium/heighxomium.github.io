@@ -17,7 +17,6 @@ const sections = repo001Content.sections
 const faqs = [
   { question: 'What is MLBB Plus?', answer: repo001Meta.description },
   { question: 'Is MLBB Plus affiliated with Moonton?', answer: 'No. MLBB Plus is a fan-made project and is not affiliated with or endorsed by Moonton.' },
-  { question: 'Where can I find the source code?', answer: 'Use the View on GitHub button to open the repository and its documentation.' },
   { question: 'How current is the reference data?', answer: `The showcase uses a bundled snapshot aligned to patch ${repo001Meta.patch.version}, rather than live game data.` },
 ]
 
@@ -28,7 +27,6 @@ export default function Repo001Page() {
         eyebrow="Repository spotlight"
         title={repo001Meta.title}
         description={repo001Meta.description}
-        url={repo001Meta.url}
         stats={[
           { label: 'Heroes', value: repo001Meta.heroCount },
           { label: 'Active items', value: repo001Meta.activeItemCount },
