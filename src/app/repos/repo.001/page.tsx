@@ -6,6 +6,7 @@ import { RepositoryHero } from '@/components/RepositoryHero'
 import { RepoCarousel } from '@/components/RepoCarousel'
 import { Faq } from '@/components/Faq'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
+import SafeImage from '@/components/SafeImage'
 
 export const metadata: Metadata = {
   title: repo001Meta.title,
@@ -36,7 +37,15 @@ export default function Repo001Page() {
         secondaryLabel="Explore features"
         tertiaryHref={repo001Meta.downloadUrl}
         tertiaryLabel="Download"
-      />
+      >
+        <SafeImage
+          src="repo-001/hero-background.jpg"
+          alt="MLBB Plus app feature previews"
+          fallbackLabel="MLBB Plus"
+          loading="eager"
+          className="h-auto w-full max-w-md rounded-2xl border bg-card shadow-2xl"
+        />
+      </RepositoryHero>
       <section id="features" className="scroll-mt-24 px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-medium text-primary">Inside the app</p>
