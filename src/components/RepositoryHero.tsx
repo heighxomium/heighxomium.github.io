@@ -14,7 +14,7 @@ interface RepositoryHeroProps {
   stats: { label: string; value: string | number }[]
   secondaryHref: string
   secondaryLabel: string
-  children: React.ReactNode
+  children?: React.ReactNode
 }
 
 export function RepositoryHero({ eyebrow, title, description, url, stats, secondaryHref, secondaryLabel, children }: RepositoryHeroProps) {
@@ -22,7 +22,7 @@ export function RepositoryHero({ eyebrow, title, description, url, stats, second
     <section className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pb-28 sm:pt-40">
       <AuroraBackground intensity="subtle" />
       <GridPattern width={48} height={48} aria-hidden className="fill-transparent stroke-border/60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className={`relative mx-auto grid max-w-7xl items-center gap-14 ${children ? 'lg:grid-cols-2 lg:gap-20' : 'lg:grid-cols-1'}`}>
         <div>
           <Link href="/#repositories" className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">← All repositories</Link>
           <p className="mt-6 text-sm font-medium text-primary">{eyebrow}</p>
@@ -47,7 +47,7 @@ export function RepositoryHero({ eyebrow, title, description, url, stats, second
             ))}
           </dl>
         </div>
-        <div className="flex justify-center lg:justify-end">{children}</div>
+        {children && <div className="flex justify-center lg:justify-end">{children}</div>}
       </div>
     </section>
   )

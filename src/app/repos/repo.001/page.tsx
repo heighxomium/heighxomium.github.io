@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { CheckIcon } from 'lucide-react'
 import { repo001Meta } from '@/data/repo001Meta'
 import { repo001Content, repo001Features } from '@/data/repo001Content'
 import { RepositoryHero } from '@/components/RepositoryHero'
-import { AppPreview } from '@/components/AppPreview'
 import { RepoCarousel } from '@/components/RepoCarousel'
 import { GuideWidget } from '@/components/GuideWidget'
 import { Faq } from '@/components/Faq'
@@ -41,9 +39,7 @@ export default function Repo001Page() {
         ]}
         secondaryHref="#features"
         secondaryLabel="Explore features"
-      >
-        <AppPreview />
-      </RepositoryHero>
+      />
       <RepoCarousel />
       <section id="features" className="scroll-mt-24 px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
@@ -64,7 +60,6 @@ export default function Repo001Page() {
                     <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                       {feature.points.map((point) => <li key={point} className="flex items-start gap-2"><CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />{point}</li>)}
                     </ul>
-                    <Link href="#app-preview" className="mt-6 inline-flex min-h-10 items-center text-sm font-medium text-primary hover:underline">{feature.previewLabel} →</Link>
                   </div>
                 </SpotlightCard>
               </li>

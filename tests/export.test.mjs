@@ -24,7 +24,8 @@ test('production export contains hashed assets and both repository routes', (con
   const repo001 = read('out/repos/repo.001/index.html')
   assert.match(repo001, /MLBB Plus/)
   assert.match(repo001, /data-slot="image-slider"/)
-  assert.match(repo001, /Interactive app preview|Select a screen/)
+  assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
+  assert.match(repo001, /Hero explorer/)
 
   const repoCdn = read('out/repos/repo.cdn/index.html')
   assert.match(repoCdn, /Full repository structure/)
