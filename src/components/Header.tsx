@@ -4,8 +4,9 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <Link to="/" className="logo">
-          heighxomium
+        <Link to="/" className="logo" aria-label="heighxomium home">
+          <span className="logo-mark" aria-hidden="true">h</span>
+          <span>heighxomium</span>
         </Link>
         <nav className="nav" aria-label="Main navigation">
           <Link to="/?section=overview">Overview</Link>
@@ -14,8 +15,9 @@ export default function Header() {
             href="https://github.com/heighxomium"
             target="_blank"
             rel="noopener noreferrer"
+            className="nav-github"
           >
-            GitHub
+            GitHub <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>

@@ -1,8 +1,13 @@
+.cdn-hero {
+  background: var(--bg-elevated);
+}
+
 .cdn-structure-card {
   padding: 24px;
-  border: 1px solid var(--app-border);
-  border-radius: 20px;
-  background: var(--app-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
 }
 
 .cdn-tree {
@@ -14,18 +19,18 @@
   display: grid;
   gap: 6px;
   padding-top: 14px;
-  border-top: 1px solid var(--app-border);
+  border-top: 1px solid var(--border);
 }
 
 .cdn-tree span {
-  color: var(--app-gold);
+  color: var(--accent);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.85rem;
   font-weight: 700;
 }
 
 .cdn-tree p {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -37,6 +42,10 @@
 .cdn-release-section,
 .cdn-skills-section {
   border-top: 1px solid var(--border);
+}
+
+.cdn-release-section {
+  background: var(--bg);
 }
 
 .cdn-release-grid {
@@ -51,51 +60,52 @@
   flex-direction: column;
   gap: 8px;
   padding: 22px;
-  border: 1px solid var(--app-border);
-  border-radius: 16px;
-  background: var(--app-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-elevated);
 }
 
 .cdn-release-card > span {
-  color: var(--app-gold);
-  font-size: 0.72rem;
-  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 750;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .cdn-release-card strong {
   overflow-wrap: anywhere;
+  color: var(--text);
   font-size: 1.05rem;
 }
 
 .cdn-release-card p {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
 .cdn-pipeline {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   margin-top: 20px;
 }
 
 .cdn-pipeline > div {
   padding: 16px;
-  border: 1px solid var(--app-border);
-  border-radius: 14px;
-  background: rgba(21, 27, 39, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
 }
 
 .cdn-pipeline span {
-  color: var(--app-gold);
+  color: var(--accent);
   font-size: 0.72rem;
   font-weight: 800;
 }
 
 .cdn-pipeline p {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-size: 0.8rem;
   margin-top: 8px;
 }
@@ -109,13 +119,17 @@
 }
 
 .cdn-release-footer p {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-size: 0.8rem;
 }
 
 .cdn-release-footer .text-button {
   flex: 0 0 auto;
   margin-top: 0;
+}
+
+.cdn-skills-section {
+  background: var(--bg-elevated);
 }
 
 .cdn-skill-controls {
@@ -126,9 +140,9 @@
 
 .cdn-search-field label {
   display: block;
-  color: var(--app-secondary);
-  font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
@@ -136,19 +150,18 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-elevated);
   color: var(--text);
-  font: inherit;
 }
 
 .cdn-search-field input::placeholder {
-  color: var(--app-secondary);
+  color: var(--text-muted);
 }
 
 .cdn-search-field input:focus-visible {
-  outline: 2px solid var(--app-gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -164,27 +177,27 @@
   gap: 7px;
   min-height: 48px;
   padding: 8px 13px;
-  border: 1px solid var(--app-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--app-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
   font-size: 0.78rem;
   cursor: pointer;
 }
 
 .cdn-filter-chips button span {
-  color: var(--app-gold);
+  color: var(--accent);
   font-size: 0.7rem;
 }
 
 .cdn-filter-chips button.active {
-  border-color: var(--app-gold);
-  background: rgba(255, 212, 90, 0.12);
-  color: var(--app-gold);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .cdn-results-count {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-size: 0.85rem;
   margin: 20px 0 16px;
 }
@@ -203,9 +216,9 @@
   flex-direction: column;
   min-width: 0;
   padding: 20px;
-  border: 1px solid var(--app-border);
-  border-radius: 16px;
-  background: var(--app-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
 }
 
 .cdn-skill-card-header {
@@ -218,27 +231,29 @@
 
 .cdn-category-badge {
   border-radius: 999px;
-  background: rgba(255, 212, 90, 0.12);
-  color: var(--app-gold);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 0.65rem;
   font-weight: 700;
   padding: 4px 8px;
 }
 
 .cdn-skill-slug {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.65rem;
   overflow-wrap: anywhere;
 }
 
 .cdn-skill-card h3 {
+  color: var(--text);
   font-size: 1.1rem;
+  letter-spacing: -0.02em;
   margin: 16px 0 8px;
 }
 
 .cdn-skill-card p {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   font-size: 0.85rem;
   margin-bottom: 18px;
 }
@@ -248,28 +263,29 @@
   align-items: center;
   min-height: 48px;
   margin-top: auto;
-  color: var(--app-gold);
+  color: var(--accent);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .cdn-skill-card a:hover {
-  color: #ffe59a;
+  color: var(--accent-hover);
 }
 
 .cdn-empty-state {
   padding: 40px 20px;
-  border: 1px dashed var(--app-border);
+  border: 1px dashed var(--border-strong);
   border-radius: 16px;
+  background: var(--bg);
   text-align: center;
 }
 
 .cdn-empty-state h3 {
-  color: var(--app-gold);
+  color: var(--text);
 }
 
 .cdn-empty-state p {
-  color: var(--app-secondary);
+  color: var(--text-muted);
   margin: 8px 0 20px;
 }
 
@@ -296,16 +312,5 @@
 
   .cdn-structure-card {
     padding: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .cdn-pipeline {
-    grid-template-columns: 1fr;
-  }
-
-  .cdn-filter-chips button {
-    width: 100%;
-    justify-content: space-between;
   }
 }
