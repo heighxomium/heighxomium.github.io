@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+
+const indexCss = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+const repoCss = readFileSync(new URL('../src/repo001.css', import.meta.url), 'utf8')
+
+test('global layout uses fluid spacing and wrapping touch-friendly navigation', () => {
+  assert.match(indexCss, /\.container\s*\{[^}]*padding:\s*0 clamp\(16px, 4vw, 24px\)/s)
+  assert.match(indexCss, /\.section\s*\{[^}]*padding:\s*clamp\(/s)
+  assert.match(indexCss, /\.nav\s*\{[^}]*flex-wrap:\s*wrap/s)
+  assert.match(indexCss, /\.nav a\s*\{[^}]*min-height:\s*48px/s)
+})
+
+test('phone preview supports narrow screens and enlarged content', () => {
+  assert.match(repoCss, /\.phone-content\s*\{[^}]*overflow-y:\s*auto/s)
+  assert.match(repoCss, /\.phone-screen\s*\{[^}]*height:\s*clamp\(/s)
+  assert.match(repoCss, /@media \(max-width: 480px\)/)
+})

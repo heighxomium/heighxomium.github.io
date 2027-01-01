@@ -58,23 +58,23 @@ main {
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(16px, 4vw, 24px);
 }
 
 .section {
-  padding: 80px 0;
+  padding: clamp(48px, 8vw, 80px) 0;
 }
 
 .section-title {
-  font-size: 2rem;
+  font-size: clamp(1.65rem, 4vw, 2rem);
   font-weight: 700;
   margin-bottom: 16px;
 }
 
 .section-subtitle {
   color: var(--text-muted);
-  font-size: 1.1rem;
-  margin-bottom: 40px;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  margin-bottom: clamp(24px, 5vw, 40px);
   max-width: 640px;
 }
 
@@ -96,6 +96,9 @@ main {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text);
@@ -107,10 +110,14 @@ main {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
@@ -121,7 +128,7 @@ main {
 
 /* Organization overview */
 .overview {
-  padding: 96px 0 72px;
+  padding: clamp(56px, 10vw, 96px) 0 clamp(48px, 8vw, 72px);
   background:
     radial-gradient(ellipse 80% 50% at 50% -20%, rgba(129, 140, 248, 0.15), transparent);
 }
@@ -136,7 +143,7 @@ main {
 }
 
 .overview-title {
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   margin-bottom: 20px;
@@ -144,7 +151,7 @@ main {
 
 .overview-description {
   color: var(--text-muted);
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   max-width: 680px;
   margin-bottom: 32px;
 }
@@ -321,15 +328,12 @@ main {
 
   .nav {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
+    gap: 4px 16px;
   }
 
   .nav a {
-    padding: 6px 0;
-  }
-
-  .overview-title {
-    font-size: 2.5rem;
+    padding: 0;
   }
 }

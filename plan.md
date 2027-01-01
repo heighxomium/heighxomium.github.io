@@ -26,6 +26,7 @@ React-based website showcasing heighxomium's open-source repositories, starting 
 ## Design and UX
 - Modern dark theme with indigo organization accents and gold MLBB Plus accents
 - Responsive layouts, semantic lists, visible focus states, keyboard-operable controls, and reduced-motion support
+- Fluid `clamp()` spacing and typography, wrapping 48px navigation targets, scrollable phone previews, and narrow-screen grid adjustments
 - Safe image fallbacks for missing hero, item, and lane artwork
 - Horizontal repository scrolling remains ready for additional repositories
 
@@ -37,7 +38,7 @@ React-based website showcasing heighxomium's open-source repositories, starting 
 
 ## Verification
 - `npm run build` — TypeScript and Vite production build
-- `npm test` — metadata, image fallback, and route render tests using Vite SSR and Node's test runner
+- `npm test` — 6 metadata, image fallback, route render, and responsive CSS tests using Vite SSR and Node's test runner
 - `npm audit --json` — dependency vulnerability check
 
 ## Deployment

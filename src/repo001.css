@@ -9,7 +9,7 @@
 }
 
 .repo-detail-hero {
-  padding: 64px 0 88px;
+  padding: clamp(40px, 7vw, 64px) 0 clamp(56px, 9vw, 88px);
   background:
     radial-gradient(ellipse 70% 60% at 85% 0%, rgba(255, 212, 90, 0.13), transparent),
     radial-gradient(ellipse 60% 50% at 0% 100%, rgba(104, 175, 255, 0.08), transparent);
@@ -18,7 +18,7 @@
 .repo-detail-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
-  gap: 64px;
+  gap: clamp(32px, 6vw, 64px);
   align-items: center;
 }
 
@@ -152,7 +152,7 @@
 .phone-screen {
   display: flex;
   flex-direction: column;
-  height: 600px;
+  height: clamp(520px, 80vh, 600px);
   overflow: hidden;
   border: 1px solid var(--app-border);
   border-radius: 29px;
@@ -197,8 +197,11 @@
 .phone-content {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-border) transparent;
 }
 
 .phone-tabs {
@@ -215,6 +218,8 @@
   background: transparent;
   color: var(--app-secondary);
   font-size: 0.62rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
@@ -1046,7 +1051,7 @@
   }
 
   .phone-screen {
-    height: 570px;
+    height: clamp(520px, 75vh, 570px);
   }
 
   .phone-shell {
@@ -1074,5 +1079,16 @@
   .mini-guide {
     flex-direction: column;
     gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .phone-explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-lane-list,
+  .phone-lane-ring {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
