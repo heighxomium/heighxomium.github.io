@@ -4,7 +4,6 @@ import { repo001Meta } from '@/data/repo001Meta'
 import { repo001Content, repo001Features } from '@/data/repo001Content'
 import { RepositoryHero } from '@/components/RepositoryHero'
 import { RepoCarousel } from '@/components/RepoCarousel'
-import { GuideWidget } from '@/components/GuideWidget'
 import { Faq } from '@/components/Faq'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
 
@@ -65,19 +64,6 @@ export default function Repo001Page() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-      <section className="border-y bg-muted/20 px-6 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <p className="text-sm font-medium text-primary">Floating guide overlay</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{sections.guideTitle}</h2>
-            <p className="mt-4 text-muted-foreground">{sections.guideSubtitle}</p>
-            <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
-              {sections.guidePoints.map((point) => <li key={point} className="flex items-start gap-2"><CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />{point}</li>)}
-            </ul>
-          </div>
-          <GuideWidget />
         </div>
       </section>
       <section className="px-6 py-20 sm:py-24">
