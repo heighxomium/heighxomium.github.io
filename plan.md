@@ -62,4 +62,6 @@ React-based website showcasing heighxomium's open-source repositories, starting 
 - `npm audit --json` — dependency vulnerability check
 
 ## Deployment
-- `vite build` → `dist/` static files served by GitHub Pages
+- `vite build` → `dist/` static files
+- `.github/workflows/pages.yml` runs `npm ci`, tests, and the production build before deploying `dist/` on pushes to `main` and manual dispatch
+- GitHub Pages must use the **GitHub Actions** publishing source; legacy branch source serving does not run the Vite build
