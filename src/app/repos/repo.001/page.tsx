@@ -1,16 +1,12 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { CheckIcon } from 'lucide-react'
 import { repo001Meta } from '@/data/repo001Meta'
 import { repo001Content, repo001Features } from '@/data/repo001Content'
 import { RepositoryHero } from '@/components/RepositoryHero'
-import { AppPreview } from '@/components/AppPreview'
 import { RepoCarousel } from '@/components/RepoCarousel'
 import { GuideWidget } from '@/components/GuideWidget'
 import { Faq } from '@/components/Faq'
-import { CtaBand } from '@/components/CtaBand'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
-import SafeImage from '@/components/SafeImage'
 
 export const metadata: Metadata = {
   title: repo001Meta.title,
@@ -21,7 +17,6 @@ const sections = repo001Content.sections
 const faqs = [
   { question: 'What is MLBB Plus?', answer: repo001Meta.description },
   { question: 'Is MLBB Plus affiliated with Moonton?', answer: 'No. MLBB Plus is a fan-made project and is not affiliated with or endorsed by Moonton.' },
-  { question: 'Where can I find the source code?', answer: 'Use the View on GitHub button to open the repository and its documentation.' },
   { question: 'How current is the reference data?', answer: `The showcase uses a bundled snapshot aligned to patch ${repo001Meta.patch.version}, rather than live game data.` },
 ]
 
@@ -32,7 +27,6 @@ export default function Repo001Page() {
         eyebrow="Repository spotlight"
         title={repo001Meta.title}
         description={repo001Meta.description}
-        url={repo001Meta.url}
         stats={[
           { label: 'Heroes', value: repo001Meta.heroCount },
           { label: 'Active items', value: repo001Meta.activeItemCount },
@@ -41,9 +35,7 @@ export default function Repo001Page() {
         ]}
         secondaryHref="#features"
         secondaryLabel="Explore features"
-      >
-        <AppPreview />
-      </RepositoryHero>
+      />
       <RepoCarousel />
       <section id="features" className="scroll-mt-24 px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
@@ -53,10 +45,14 @@ export default function Repo001Page() {
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {repo001Features.map((feature, index) => (
               <li key={feature.tab}>
-                <SpotlightCard className="h-full">
-                  <div className="p-6">
-                    <SafeImage src={feature.image} alt={feature.imageAlt} fallbackLabel={feature.title} loading="lazy" decoding="async" className="h-56 w-full rounded-xl border bg-muted object-contain" />
-                    <div className="mt-6 flex items-center gap-3">
+                <SpotlightCard
+                  className="h-full bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(to top, color-mix(in oklab, var(--card) 96%, transparent) 0%, color-mix(in oklab, var(--card) 88%, transparent) 45%, color-mix(in oklab, var(--card) 35%, transparent) 100%), url("/${feature.image}")`,
+                  }}
+                >
+                  <div className="flex min-h-[32rem] flex-col justify-end p-6">
+                    <div className="flex items-center gap-3">
                       <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">0{index + 1}</span>
                       <h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3>
                     </div>
@@ -64,7 +60,6 @@ export default function Repo001Page() {
                     <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                       {feature.points.map((point) => <li key={point} className="flex items-start gap-2"><CheckIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />{point}</li>)}
                     </ul>
-                    <Link href="#app-preview" className="mt-6 inline-flex min-h-10 items-center text-sm font-medium text-primary hover:underline">{feature.previewLabel} →</Link>
                   </div>
                 </SpotlightCard>
               </li>
@@ -94,7 +89,7 @@ export default function Repo001Page() {
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {[sections.heroPanel, sections.itemPanel].map((panel) => (
               <SpotlightCard key={panel.title} className="p-6">
-                <div className="flex items-center justify-between gap-4"><h3 className="text-xl font-semibold tracking-tight">{panel.title}</h3><span className="text-xs text-primary">{panel.title === 'Hero details' ? `${repo001Meta.heroCount} heroes` : `${repo001Meta.activeItemCount} active items`}</span></div>
+                <div className="flex items-center justify-between gap-4"><h3 className="text-xl font-semibold tracking-tight">{panel.title}</h3><span className="text-xs text-primary">{panel.stat}</span></div>
                 <p className="mt-3 text-sm text-muted-foreground">{panel.description}</p>
                 <details className="group mt-6 rounded-xl border">
                   <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 text-sm font-medium text-primary">Explore {panel.title.toLowerCase()}<span aria-hidden className="transition-transform group-open:rotate-45">+</span></summary>
@@ -118,7 +113,6 @@ export default function Repo001Page() {
         </div>
       </section>
       <Faq items={faqs} />
-      <CtaBand title={sections.ctaTitle} description={sections.ctaDescription} href={repo001Meta.url} action={`Open ${repo001Meta.name}`} external />
       <p className="px-6 pb-10 text-center text-xs text-muted-foreground">{sections.assetCredit}</p>
     </>
   )

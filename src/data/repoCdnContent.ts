@@ -38,7 +38,6 @@ export const repoCdnContent = {
     notesAvailable: 'Release notes are available.',
     notesUnavailable: 'Changelog unavailable in this release record; the source commit is recorded.',
     fallbackLabel: 'Fallback sources recorded:',
-    historyLabel: 'View release history ↗',
   },
   skills: {
     eyebrow: 'Agent skill library',
@@ -51,11 +50,6 @@ export const repoCdnContent = {
     emptyTitle: 'No matching skills',
     emptyDescription: 'Try another search or category.',
     clearLabel: 'Clear filters',
-  },
-  cta: {
-    title: `Explore ${repoCdnMeta.name}`,
-    description: 'Browse release artifacts and skill instructions on GitHub.',
-    action: `Open ${repoCdnMeta.name}`,
   },
   assetCredit: `Built from the complete ${repoCdnMeta.name} tree, including all ${repoCdnMeta.skillCount} SKILL.md files and release metadata. README.md is empty.`,
 }

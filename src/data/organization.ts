@@ -11,16 +11,14 @@ export const organization = {
   cta: {
     eyebrow: 'Start exploring',
     title: 'Find your next open source project.',
-    description: 'Browse the organization’s public projects and open their showcases or source repositories.',
+    description: 'Browse the organization’s public projects and open their showcases.',
     primaryAction: 'Browse repositories',
-    secondaryAction: 'GitHub organization',
   },
   hero: {
     eyebrow: 'Organization overview',
     title: 'Open source.',
     titleAccent: 'Built with purpose.',
     primaryAction: 'Explore repositories',
-    secondaryAction: 'GitHub organization',
   },
   principles: {
     eyebrow: 'Our principles',

@@ -38,7 +38,6 @@ test('custom controls and sections use Velora or shadcn primitives', () => {
     'src/components/RepoShowcase.tsx',
     'src/components/CdnSkills.tsx',
     'src/components/GuideWidget.tsx',
-    'src/components/AppPreview.tsx',
     'src/components/SiteFooter.tsx',
     'src/components/Faq.tsx',
   ]

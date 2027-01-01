@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { ArrowUpRightIcon } from 'lucide-react'
 import { repoCdnMeta } from '@/data/repoCdn'
 import { repoCdnContent } from '@/data/repoCdnContent'
 import { RepositoryHero } from '@/components/RepositoryHero'
@@ -7,7 +6,6 @@ import { BrowserMockup } from '@/components/velora/browser-mockup'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
 import { CdnSkills } from '@/components/CdnSkills'
 import { Faq } from '@/components/Faq'
-import { CtaBand } from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: repoCdnMeta.title,
@@ -16,12 +14,11 @@ export const metadata: Metadata = {
 
 const structureCopy = repoCdnContent.structure
 const releaseCopy = repoCdnContent.release
-const ctaCopy = repoCdnContent.cta
 const release = repoCdnMeta.release
 const faqs = [
   { question: 'What is repo.cdn?', answer: repoCdnMeta.description },
   { question: 'Is README.md the documentation?', answer: 'No. This showcase uses the complete repository tree and release metadata; README.md is an empty placeholder.' },
-  { question: 'Where can I browse the skills?', answer: `Use the searchable skill library above to explore all ${repoCdnMeta.skillCount} skills, or open the repository on GitHub.` },
+  { question: 'Where can I browse the skills?', answer: `Use the searchable skill library above to explore all ${repoCdnMeta.skillCount} skills.` },
   { question: 'Which release is shown?', answer: `The showcase currently displays ${release.tag} (${release.versionName}) with its source and compatibility metadata.` },
 ]
 
@@ -39,7 +36,6 @@ export default function RepoCdnPage() {
         eyebrow="Repository spotlight"
         title={repoCdnMeta.title}
         description={repoCdnMeta.description}
-        url={repoCdnMeta.url}
         stats={[
           { label: 'Skills', value: repoCdnMeta.skillCount },
           { label: 'Published releases', value: repoCdnMeta.releaseCount },
@@ -49,7 +45,7 @@ export default function RepoCdnPage() {
         secondaryHref="#skills"
         secondaryLabel="Browse skills"
       >
-        <BrowserMockup url="github.com/heighxomium/repo.cdn" className="w-full max-w-lg">
+        <BrowserMockup url="heighxomium.github.io/repos/repo.cdn" className="w-full max-w-lg">
           <div className="p-5">
             <p className="text-xs font-medium uppercase tracking-wide text-primary">Full repository structure</p>
             <ul className="mt-4 space-y-3">
@@ -75,9 +71,8 @@ export default function RepoCdnPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Release flow">
             {releaseCopy.steps.map((step, index) => <div key={step} className="rounded-xl border bg-card/70 p-4"><span className="text-xs font-semibold text-primary">{String(index + 1).padStart(2, '0')}</span><p className="mt-2 text-sm text-muted-foreground">{step}</p></div>)}
           </div>
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 rounded-2xl border bg-card p-5">
             <p className="text-sm text-muted-foreground">{release.releaseNotesAvailable ? releaseCopy.notesAvailable : releaseCopy.notesUnavailable} {releaseCopy.fallbackLabel} {release.fallbackSourceCount}.</p>
-            <a href={repoCdnMeta.releasesUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary hover:underline">{releaseCopy.historyLabel}<ArrowUpRightIcon aria-hidden className="size-4" /></a>
           </div>
         </div>
       </section>
@@ -90,7 +85,6 @@ export default function RepoCdnPage() {
         </div>
       </section>
       <Faq items={faqs} />
-      <CtaBand title={ctaCopy.title} description={ctaCopy.description} href={repoCdnMeta.url} action={ctaCopy.action} external />
       <p className="px-6 pb-10 text-center text-xs text-muted-foreground">{repoCdnContent.assetCredit}</p>
     </>
   )

@@ -17,6 +17,7 @@ export function SpotlightCard({
   className,
   radius = 320,
   color = "color-mix(in oklab, var(--brand) 14%, transparent)",
+  style,
   ...props
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,6 +43,7 @@ export function SpotlightCard({
         {
           "--spot-radius": `${radius}px`,
           "--spot-color": color,
+          ...style,
         } as React.CSSProperties
       }
       {...props}

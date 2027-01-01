@@ -7,6 +7,7 @@ export function RepoCarousel() {
   const images = repo001CarouselSlides.map((slide) => ({
     src: slide.src.startsWith('/') ? slide.src : `/${slide.src}`,
     alt: slide.alt,
+    caption: slide.caption,
   }))
 
   return (
@@ -16,7 +17,17 @@ export function RepoCarousel() {
         <h2 id="screenshots-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{copy.title}</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">{copy.description}</p>
         {images.length > 0 ? (
-          <ImageSlider images={images} autoplay={false} label={copy.ariaLabel} className="repo-slider mt-10 h-[28rem] rounded-2xl border sm:h-[36rem]" />
+          <ImageSlider
+            images={images}
+            autoplay={false}
+            label={copy.ariaLabel}
+            previousLabel={copy.previousLabel}
+            nextLabel={copy.nextLabel}
+            goToLabel={copy.goToLabel}
+            slideNavigationLabel={copy.slideNavigationLabel}
+            keyboardLabel={copy.keyboardLabel}
+            className="repo-slider mt-10 h-[28rem] rounded-2xl border sm:h-[36rem]"
+          />
         ) : (
           <div role="status" className="mt-10 rounded-2xl border border-dashed p-10 text-center">
             <h3 className="text-lg font-semibold">{copy.emptyTitle}</h3>

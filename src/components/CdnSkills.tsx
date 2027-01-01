@@ -57,7 +57,6 @@ export function CdnSkills() {
                   </div>
                   <h3 className="mt-5 text-lg font-semibold tracking-tight">{skill.name}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{skill.description}</p>
-                  <a href={`${repoCdnMeta.url}/tree/main/skills/${skill.slug}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${skill.name} skill on GitHub`} className="mt-5 inline-flex min-h-10 items-center text-sm font-medium text-primary hover:underline">View skill ↗</a>
                 </div>
               </SpotlightCard>
             </li>
