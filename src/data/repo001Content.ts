@@ -45,7 +45,7 @@ export const repo001Features: Repo001Feature[] = [
     description: 'Keep timely guidance within reach without leaving the game.',
     points: ['Full, Simplified and Mini display modes', 'Objective timers, step plans and spell cooldowns', `Role-aware guides for ${repo001Meta.laneGuideCount} lanes`],
     previewLabel: 'Preview Guide',
-    image: 'repo-001/carousel/guide.jpg',
+    image: 'repo-001/carousel/game-draft.jpg',
     imageAlt: 'Floating guide screenshot showing controls over an in-game draft',
   },
 ]
