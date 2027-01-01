@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SafeImage from '@/components/SafeImage'
 
 interface FooterLink {
   label: string
@@ -24,7 +25,9 @@ export function FooterColumns({ brand, tagline, columns }: FooterColumnsProps) {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <div className="max-w-xs">
             <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-              <span aria-hidden className="grid size-8 place-items-center rounded-[0.6rem] bg-linear-to-br from-brand-from to-brand-to text-brand-foreground">h</span>
+              <span aria-hidden className="size-8 overflow-hidden rounded-[0.6rem] bg-muted">
+                <SafeImage src="organization-avatar.png" alt="" fallbackLabel="h" className="size-full object-cover" />
+              </span>
               {brand}
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-pretty text-muted-foreground">{tagline}</p>
