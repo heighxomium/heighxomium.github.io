@@ -173,15 +173,20 @@ main {
   color: var(--text);
 }
 
-/* Repo grid */
+/* Repository showcase */
 .repo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: flex;
   gap: 20px;
+  overflow-x: auto;
+  padding: 4px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
 .repo-card {
   display: block;
+  flex: 0 0 360px;
+  max-width: 85vw;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 12px;

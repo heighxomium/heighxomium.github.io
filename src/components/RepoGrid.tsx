@@ -13,7 +13,12 @@ export default function RepoGrid() {
         <p className="section-subtitle">
           Public projects from the heighxomium organization.
         </p>
-        <div className="repo-grid">
+        <div
+          className="repo-grid"
+          role="region"
+          aria-label="Repository list"
+          tabIndex={0}
+        >
           {sorted.map((repo) => (
             <RepoCard key={repo.name} repo={repo} />
           ))}
