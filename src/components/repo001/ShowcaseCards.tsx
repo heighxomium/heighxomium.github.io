@@ -1,9 +1,10 @@
 import type { ShowcaseHero, ShowcaseItem } from '../../data/repo001'
+import SafeImage from '../SafeImage'
 
 export function HeroShowcaseCard({ hero }: { hero: ShowcaseHero }) {
   return (
     <li className="showcase-hero-card">
-      <img src={hero.image} alt={`${hero.name} portrait`} loading="lazy" />
+      <SafeImage src={hero.image} fallbackLabel={hero.name} alt={`${hero.name} portrait`} loading="lazy" />
       <div className="showcase-card-body">
         <div className="showcase-card-title">
           <strong>{hero.name}</strong>
@@ -25,7 +26,7 @@ export function HeroShowcaseCard({ hero }: { hero: ShowcaseHero }) {
 export function ItemShowcaseCard({ item }: { item: ShowcaseItem }) {
   return (
     <li className="showcase-item-card">
-      <img src={item.image} alt={`${item.name} item icon`} loading="lazy" />
+      <SafeImage src={item.image} fallbackLabel={item.name} alt={`${item.name} item icon`} loading="lazy" />
       <div className="showcase-card-body">
         <strong>{item.name}</strong>
         <span className="showcase-card-meta">{item.category}</span>

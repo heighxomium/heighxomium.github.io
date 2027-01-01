@@ -3,9 +3,11 @@ import {
   previewTabs,
   repo001Heroes,
   repo001Items,
+  repo001Meta,
   type PreviewTab,
 } from '../../data/repo001'
 import { HeroShowcaseCard, ItemShowcaseCard } from './ShowcaseCards'
+import SafeImage from '../SafeImage'
 
 interface AppPreviewProps {
   activeTab: PreviewTab
@@ -28,7 +30,7 @@ export default function AppPreview({ activeTab, onTabChange }: AppPreviewProps) 
           <div className="phone-app-header">
             <span className="app-shield" aria-hidden="true">◆</span>
             <strong>MLBB Plus</strong>
-            <span className="phone-patch">2.2.23</span>
+            <span className="phone-patch">{repo001Meta.patch.version}</span>
           </div>
           <div className="phone-content">
             {activeTab === 'home' && <HomePreview />}
@@ -65,10 +67,10 @@ function HomePreview() {
         <h3>Explore MLBB Plus</h3>
       </div>
       <div className="phone-explore-grid">
-        <div><strong>133</strong><span>Heroes</span><small>Stats, builds & matchups</small></div>
-        <div><strong>94</strong><span>Items</span><small>Build paths & usage</small></div>
-        <div><strong>2.2.23</strong><span>Patch</span><small>Notes & highlights</small></div>
-        <div><strong>19</strong><span>Knowledge Base</span><small>Plain-language guides</small></div>
+        <div><strong>{repo001Meta.heroCount}</strong><span>Heroes</span><small>Stats, builds & matchups</small></div>
+        <div><strong>{repo001Meta.activeItemCount}</strong><span>Items</span><small>Build paths & usage</small></div>
+        <div><strong>{repo001Meta.patch.version}</strong><span>Patch</span><small>Notes & highlights</small></div>
+        <div><strong>{repo001Meta.knowledgeBaseCount}</strong><span>Knowledge Base</span><small>Plain-language guides</small></div>
       </div>
       <div className="phone-launch-dock">
         <span>Ready — Roam</span>
@@ -110,9 +112,9 @@ function PatchPreview() {
   return (
     <div className="phone-patch-preview">
       <div className="phone-patch-cover">
-        <span>PATCH 2.2.23</span>
-        <h3>Popol and Kupa Revamp</h3>
-        <p>Original Server · Season 42</p>
+        <span>PATCH {repo001Meta.patch.version}</span>
+        <h3>{repo001Meta.patch.title}</h3>
+        <p>{repo001Meta.patch.server} · {repo001Meta.patch.season}</p>
       </div>
       <ul className="phone-patch-list">
         <li><strong>Heroes</strong><span>Balance and revamp highlights</span></li>
@@ -133,7 +135,7 @@ function GuidePreview() {
       <div className="phone-lane-ring">
         {guideLanes.map((lane) => (
           <div key={lane.id}>
-            <img src={lane.image} alt="" />
+            <SafeImage src={lane.image} fallbackLabel={lane.name} alt="" />
             <span>{lane.name}</span>
             <strong>{lane.cooldown}</strong>
           </div>

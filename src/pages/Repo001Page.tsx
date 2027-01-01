@@ -2,12 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import AppPreview from '../components/repo001/AppPreview'
 import GuideWidget from '../components/repo001/GuideWidget'
-import { HeroShowcaseCard, ItemShowcaseCard } from '../components/repo001/ShowcaseCards'
-import {
-  repo001Heroes,
-  repo001Items,
-  type PreviewTab,
-} from '../data/repo001'
+import { repo001Meta, type PreviewTab } from '../data/repo001'
 import '../repo001.css'
 
 const features: {
@@ -42,7 +37,7 @@ const features: {
     tab: 'guide',
     title: 'Floating guide',
     description: 'Keep timely guidance within reach without leaving the game.',
-    points: ['Full, Simplified and Mini display modes', 'Objective timers, step plans and spell cooldowns', 'Role-aware guides for five lanes'],
+    points: ['Full, Simplified and Mini display modes', 'Objective timers, step plans and spell cooldowns', `Role-aware guides for ${repo001Meta.laneGuideCount} lanes`],
     previewLabel: 'Preview Guide',
   },
 ]
@@ -51,7 +46,7 @@ export default function Repo001Page() {
   const [activePreview, setActivePreview] = useState<PreviewTab>('home')
 
   useEffect(() => {
-    document.title = 'MLBB Plus — heighxomium'
+    document.title = `${repo001Meta.title} — heighxomium`
   }, [])
 
   function showPreview(tab: PreviewTab) {
@@ -66,29 +61,26 @@ export default function Repo001Page() {
           <div className="repo-detail-copy">
             <Link to="/?section=repositories" className="back-link">← All repositories</Link>
             <p className="overview-tag">Repository spotlight</p>
-            <h1 className="repo-detail-title">MLBB Plus</h1>
-            <p className="repo-detail-description">
-              A fan-made Android companion for Mobile Legends: Bang Bang, combining a
-              reference library with a role-aware floating in-game guide.
-            </p>
+            <h1 className="repo-detail-title">{repo001Meta.title}</h1>
+            <p className="repo-detail-description">{repo001Meta.description}</p>
             <div className="repo-detail-actions">
               <a
                 className="button button-primary"
-                href="https://github.com/heighxomium/repo.001"
+                href={repo001Meta.url}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 View on GitHub
               </a>
-              <Link className="button button-secondary" to="/repos/repo.001?section=features">
+              <Link className="button button-secondary" to={`${repo001Meta.detailsPath}?section=features`}>
                 Explore features
               </Link>
             </div>
             <dl className="repo-stats">
-              <div><dt>Heroes</dt><dd>133</dd></div>
-              <div><dt>Active items</dt><dd>94</dd></div>
-              <div><dt>Lane guides</dt><dd>5</dd></div>
-              <div><dt>Patch</dt><dd>2.2.23</dd></div>
+              <div><dt>Heroes</dt><dd>{repo001Meta.heroCount}</dd></div>
+              <div><dt>Active items</dt><dd>{repo001Meta.activeItemCount}</dd></div>
+              <div><dt>Lane guides</dt><dd>{repo001Meta.laneGuideCount}</dd></div>
+              <div><dt>Patch</dt><dd>{repo001Meta.patch.version}</dd></div>
             </dl>
           </div>
           <AppPreview activeTab={activePreview} onTabChange={setActivePreview} />
@@ -148,45 +140,46 @@ export default function Repo001Page() {
               <p className="overview-tag">Reference library</p>
               <h2 className="section-title">Data you can act on</h2>
             </div>
-            <span className="snapshot-badge">Bundled snapshot · Patch 2.2.23</span>
+            <span className="snapshot-badge">Bundled snapshot · Patch {repo001Meta.patch.version}</span>
           </div>
           <div className="reference-grid">
             <div className="reference-panel">
               <div className="reference-panel-header">
-                <h3>Hero explorer</h3><span>133 heroes</span>
+                <h3>Hero details</h3><span>{repo001Meta.heroCount} heroes</span>
               </div>
-              <p>Search, filter and compare measured rates, builds and matchups.</p>
-              <ul className="showcase-card-list">
-                {repo001Heroes.map((hero) => <HeroShowcaseCard key={hero.id} hero={hero} />)}
+              <p>Progressive disclosure keeps the summary clear and the detail on demand.</p>
+              <ul className="detail-tab-list">
+                <li><strong>Overview</strong><span>Skills, lore, combos and skill priority</span></li>
+                <li><strong>Stats</strong><span>Meta standing, measured rates and 7-day trend</span></li>
+                <li><strong>Builds</strong><span>Academy builds, spells, emblems and core items</span></li>
+                <li><strong>Matchups</strong><span>Good with, counters and countered by</span></li>
               </ul>
             </div>
             <div className="reference-panel">
               <div className="reference-panel-header">
-                <h3>Item reference</h3><span>94 active items</span>
+                <h3>Item details</h3><span>{repo001Meta.activeItemCount} active items</span>
               </div>
-              <p>Explore prices, recipes, build usage and hero synergies.</p>
-              <ul className="showcase-card-list">
-                {repo001Items.map((item) => <ItemShowcaseCard key={item.id} item={item} />)}
+              <p>Follow an item from its stats and recipe to real hero usage.</p>
+              <ul className="detail-tab-list">
+                <li><strong>Overview</strong><span>Stats, passive, active and related items</span></li>
+                <li><strong>Build</strong><span>Verified recipe paths and component links</span></li>
+                <li><strong>Usage</strong><span>Build counts, lanes and measured win rates</span></li>
+                <li><strong>Synergy</strong><span>Hero and item relationship links</span></li>
               </ul>
             </div>
           </div>
-          <div className="patch-showcase">
+          <div className="patch-showcase provenance-panel">
             <div>
-              <span className="patch-kicker">PATCH NOTES</span>
-              <h3>Patch 2.2.23</h3>
-              <p>Popol and Kupa Revamp · Original Server · Season 42</p>
+              <span className="patch-kicker">DATA PROVENANCE</span>
+              <h3>Patch {repo001Meta.patch.version}</h3>
+              <p>{repo001Meta.patch.title} · {repo001Meta.patch.server} · {repo001Meta.patch.season}</p>
             </div>
-            <ul>
-              <li><strong>Heroes</strong><span>Revamps, balance changes and skill highlights</span></li>
-              <li><strong>Items</strong><span>Equipment changes linked to the catalogue</span></li>
-              <li><strong>Battlefield & system</strong><span>Mechanics, UI and system notes</span></li>
-            </ul>
+            <p className="access-note">
+              Showcase data comes from repo.001's bundled catalog and ranking snapshot.
+              Dataset content is gated by an approved account. The floating guide uses bundled
+              role guides and does not fetch data while running.
+            </p>
           </div>
-          <p className="access-note">
-            Showcase data comes from repo.001's bundled catalog and ranking snapshot.
-            Dataset content is gated by an approved account. The floating guide uses bundled
-            role guides and does not fetch data while running.
-          </p>
         </div>
       </section>
 
@@ -215,11 +208,11 @@ export default function Repo001Page() {
           </div>
           <a
             className="button button-primary"
-            href="https://github.com/heighxomium/repo.001"
+            href={repo001Meta.url}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open repo.001
+            Open {repo001Meta.name}
           </a>
         </div>
       </section>

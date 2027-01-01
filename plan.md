@@ -15,23 +15,30 @@ React-based website showcasing heighxomium's open-source repositories, starting 
 4. **Footer** — GitHub org link, copyright
 
 ## Repo.001 page
-- Route: `/repos/repo.001` (available as `#/repos/repo.001` on static hosting)
+- Route: `repo001Meta.detailsPath` (`/repos/repo.001`, available as `#/repos/repo.001` on static hosting)
 - Hero with app summary, GitHub CTA, dataset counts, and an interactive phone preview
 - Preview tabs for Home, Heroes, Items, Patch notes, and the floating guide
 - Feature cards linking to interactive previews
 - Role-aware guide widget with Full, Simplified, and Mini modes
-- Hero/item reference panels using bundled repo.001 artwork and snapshot data
+- Detail-tab and provenance panels using bundled repo.001 snapshot data
 - Technology stack, source CTA, access note, and asset attribution
 
 ## Design and UX
 - Modern dark theme with indigo organization accents and gold MLBB Plus accents
 - Responsive layouts, semantic lists, visible focus states, keyboard-operable controls, and reduced-motion support
+- Safe image fallbacks for missing hero, item, and lane artwork
 - Horizontal repository scrolling remains ready for additional repositories
 
 ## Extensibility
+- `repo001Meta` is the single source for repo.001 routes, counts, patch metadata, description, and URL
 - Repositories defined in `src/data/repos.ts`; add `detailsPath` for a dedicated page
 - Showcase data and artwork live in `src/data/repo001.ts` and `public/repo-001/`
-- Components are split into page, preview, guide, and card modules
+- Components are split into page, preview, guide, card, and safe-image modules
+
+## Verification
+- `npm run build` — TypeScript and Vite production build
+- `npm test` — metadata, image fallback, and route render tests using Vite SSR and Node's test runner
+- `npm audit --json` — dependency vulnerability check
 
 ## Deployment
 - `vite build` → `dist/` static files served by GitHub Pages

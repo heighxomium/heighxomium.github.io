@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { guideLanes } from '../../data/repo001'
+import SafeImage from '../SafeImage'
 
 type GuideMode = 'full' | 'simplified' | 'mini'
 
@@ -9,7 +10,7 @@ const modes: { id: GuideMode; label: string }[] = [
   { id: 'mini', label: 'Mini' },
 ]
 
-const roles = ['Roam', 'Jungle', 'Mid', 'Gold', 'EXP']
+const roles = guideLanes.map((lane) => lane.name)
 
 export default function GuideWidget() {
   const [mode, setMode] = useState<GuideMode>('full')
@@ -59,7 +60,7 @@ export default function GuideWidget() {
               <div className="guide-lane-list">
                 {guideLanes.map((lane) => (
                   <div key={lane.id}>
-                    <img src={lane.image} alt="" />
+                    <SafeImage src={lane.image} fallbackLabel={lane.name} alt="" />
                     <span>{lane.name}</span>
                     <strong>{lane.cooldown}</strong>
                   </div>
@@ -80,7 +81,7 @@ function MiniGuide({ role }: { role: string }) {
       <div className="mini-guide-bubble"><span aria-hidden="true">◆</span><small>{role}</small></div>
       <div className="mini-lane-cluster">
         {guideLanes.map((lane) => (
-          <div key={lane.id}><img src={lane.image} alt="" /><span>{lane.cooldown}</span></div>
+          <div key={lane.id}><SafeImage src={lane.image} fallbackLabel={lane.name} alt="" /><span>{lane.cooldown}</span></div>
         ))}
       </div>
     </div>

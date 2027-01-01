@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import Repo001Page from './pages/Repo001Page'
+import { repo001Meta } from './data/repo001'
 
 function ScrollManager() {
   const { pathname, search } = useLocation()
@@ -32,7 +33,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/repos/repo.001" element={<Repo001Page />} />
+          <Route path={repo001Meta.detailsPath} element={<Repo001Page />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

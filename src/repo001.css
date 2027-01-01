@@ -863,6 +863,32 @@
   margin: 8px 0 20px;
 }
 
+.detail-tab-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detail-tab-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid var(--app-border);
+}
+
+.detail-tab-list strong {
+  color: var(--app-gold);
+  font-size: 0.85rem;
+}
+
+.detail-tab-list span {
+  color: var(--app-secondary);
+  font-size: 0.8rem;
+}
+
 .patch-showcase {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -884,35 +910,15 @@
   color: var(--app-secondary);
 }
 
-.patch-showcase ul {
-  display: grid;
-  gap: 12px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.patch-showcase li {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.patch-showcase li strong {
-  color: var(--text);
-  font-size: 0.85rem;
-}
-
-.patch-showcase li span {
-  color: var(--app-secondary);
-  font-size: 0.8rem;
-}
-
 .access-note {
   max-width: 760px;
   color: var(--app-secondary);
   font-size: 0.8rem;
   margin-top: 20px;
+}
+
+.provenance-panel .access-note {
+  margin-top: 0;
 }
 
 .tech-showcase {

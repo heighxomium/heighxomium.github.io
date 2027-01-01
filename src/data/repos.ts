@@ -1,3 +1,5 @@
+import { repo001Meta } from './repo001'
+
 export interface Repo {
   name: string
   description: string
@@ -10,13 +12,12 @@ export interface Repo {
 
 export const repos: Repo[] = [
   {
-    name: 'repo.001',
-    description:
-      'MLBB Plus — an Android app (Kotlin + Jetpack Compose) built around Mobile Legends: Bang Bang.',
-    url: 'https://github.com/heighxomium/repo.001',
+    name: repo001Meta.name,
+    description: repo001Meta.description,
+    url: repo001Meta.url,
     language: 'Kotlin',
     topics: ['android', 'jetpack-compose', 'gradle'],
     featured: true,
-    detailsPath: '/repos/repo.001',
+    detailsPath: repo001Meta.detailsPath,
   },
 ]

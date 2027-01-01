@@ -118,3 +118,22 @@ export const guideLanes = [
   { id: 'gold', name: 'Gold', image: 'repo-001/lanes/gold.webp', cooldown: '10s' },
   { id: 'roam', name: 'Roam', image: 'repo-001/lanes/roam.webp', cooldown: '04s' },
 ]
+
+export const repo001Meta = {
+  name: 'repo.001',
+  title: 'MLBB Plus',
+  description:
+    'A fan-made Android companion for Mobile Legends: Bang Bang, combining a reference library with a role-aware floating in-game guide.',
+  url: 'https://github.com/heighxomium/repo.001',
+  detailsPath: '/repos/repo.001',
+  heroCount: 133,
+  activeItemCount: 94,
+  knowledgeBaseCount: 19,
+  laneGuideCount: guideLanes.length,
+  patch: {
+    version: '2.2.23',
+    title: 'Popol and Kupa Revamp',
+    server: 'Original Server',
+    season: 'Season 42',
+  },
+} as const
