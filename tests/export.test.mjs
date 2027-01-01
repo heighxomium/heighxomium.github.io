@@ -15,6 +15,7 @@ test('production export contains hashed assets and both repository routes', (con
   assert.match(home, /_next\/static\/chunks\//)
   assert.doesNotMatch(home, /\/src\/main\.tsx/)
   assert.match(home, /Repository showcase/)
+  assert.doesNotMatch(home, /data-slot="browser-mockup"/)
   assert.match(home, /Our principles/)
   for (const value of ['Efficient', 'Robust', 'Future proof', 'Flexible', 'Quality']) {
     assert.match(home, new RegExp(value))
