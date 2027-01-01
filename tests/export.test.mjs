@@ -25,12 +25,13 @@ test('production export contains hashed assets and both repository routes', (con
   }
 
   const repo001 = read('out/repos/repo.001/index.html')
+  const repo001ApkUrl = 'https://github.com/heighxomium/repo.cdn/releases/download/r1.v.2026.1227.90.52132021615/app-release.apk'
   assert.match(repo001, /MLBB Plus/)
   assert.match(repo001, /data-slot="image-slider"/)
   assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
   assert.doesNotMatch(repo001, /Explore the source|See the app, datasets/)
   assert.match(repo001, /Hero explorer/)
-  assert.match(repo001, /href="https:\/\/test\.com"/)
+  assert.ok(repo001.includes(`href="${repo001ApkUrl}"`))
   assert.match(repo001, />download</)
   assert.match(repo001, /About MLBB Plus/)
   assert.match(repo001, /Use left and right arrow keys to change screenshots/)
@@ -46,7 +47,11 @@ test('production export contains hashed assets and both repository routes', (con
   assert.match(repoCdn, /Search skills/)
 
   for (const html of [home, repo001, repoCdn]) {
-    assert.doesNotMatch(html, /href="https?:\/\/[^"]*github\.com/i)
     assert.doesNotMatch(html, /View on GitHub|GitHub organization|View skill|View release history/)
   }
+  for (const html of [home, repoCdn]) {
+    assert.doesNotMatch(html, /href="https?:\/\/[^"]*github\.com/i)
+  }
+  const repo001GithubHrefs = [...repo001.matchAll(/href="([^"]*github\.com[^"]*)"/gi)].map((match) => match[1])
+  assert.deepEqual(repo001GithubHrefs, [repo001ApkUrl])
 })
