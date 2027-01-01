@@ -35,6 +35,8 @@ export default function Repo001Page() {
         ]}
         secondaryHref="#features"
         secondaryLabel="Explore features"
+        tertiaryHref="https://test.com"
+        tertiaryLabel="download"
       />
       <RepoCarousel />
       <section id="features" className="scroll-mt-24 px-6 py-20 sm:py-24">

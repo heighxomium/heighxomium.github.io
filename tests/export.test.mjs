@@ -30,6 +30,8 @@ test('production export contains hashed assets and both repository routes', (con
   assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
   assert.doesNotMatch(repo001, /Explore the source|See the app, datasets/)
   assert.match(repo001, /Hero explorer/)
+  assert.match(repo001, /href="https:\/\/test\.com"/)
+  assert.match(repo001, />download</)
   assert.match(repo001, /About MLBB Plus/)
   assert.match(repo001, /Use left and right arrow keys to change screenshots/)
   assert.match(repo001, /aria-label="Previous screenshot"/)
@@ -39,6 +41,7 @@ test('production export contains hashed assets and both repository routes', (con
   assert.doesNotMatch(repo001, /<img[^>]+repo-001\/carousel\/(?:heroes|items|patch|game-draft)\.jpg/)
 
   const repoCdn = read('out/repos/repo.cdn/index.html')
+  assert.doesNotMatch(repoCdn, /test\.com/)
   assert.match(repoCdn, /Full repository structure/)
   assert.match(repoCdn, /Search skills/)
 
