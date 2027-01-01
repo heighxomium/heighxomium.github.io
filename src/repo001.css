@@ -1155,3 +1155,72 @@
 :root[data-theme='dark'] .patch-showcase h3 {
   color: #f3c969;
 }
+
+.workflow-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.workflow-grid .feature-card {
+  padding: 20px;
+}
+
+.workflow-grid .feature-image {
+  height: clamp(180px, 20vw, 240px);
+}
+
+.workflow-grid .feature-number {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+}
+
+.workflow-grid .feature-card h3 {
+  font-size: 1.15rem;
+}
+
+.faq-showcase {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.faq-container {
+  max-width: 800px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.faq-list .detail-disclosure {
+  margin-top: 0;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+}
+
+.faq-list .detail-disclosure-content p {
+  padding: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 1100px) {
+  .workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+}

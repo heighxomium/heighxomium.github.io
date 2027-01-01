@@ -3,6 +3,18 @@ export const organization = {
   tagline: 'Open source software, built with purpose.',
   description: 'builds open source software for developers and enthusiasts, from Android applications to developer tools.',
   focus: 'Android & developer tools',
+  featuredProject: {
+    repoName: 'repo.001',
+    image: 'repo-001/carousel/home.jpg',
+    imageAlt: 'MLBB Plus home screen showing the app overview',
+  },
+  cta: {
+    eyebrow: 'Start exploring',
+    title: 'Find your next open source project.',
+    description: 'Browse the organization’s public projects and open their showcases or source repositories.',
+    primaryAction: 'Browse repositories',
+    secondaryAction: 'GitHub organization',
+  },
   hero: {
     eyebrow: 'Organization overview',
     title: 'Open source.',

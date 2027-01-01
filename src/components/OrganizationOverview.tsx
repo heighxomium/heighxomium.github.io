@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { organization } from '../data/organization'
 import { repos, type Repo } from '../data/repos'
+import SafeImage from './SafeImage'
 
 function ProjectIndexLink({ repo }: { repo: Repo }) {
   const content = (
@@ -23,7 +24,9 @@ function ProjectIndexLink({ repo }: { repo: Repo }) {
 }
 
 export default function OrganizationOverview() {
-  const { hero, principles } = organization
+  const { hero, principles, featuredProject } = organization
+  const featuredRepo = repos.find((repo) => repo.name === featuredProject.repoName)
+  const featuredPath = featuredRepo?.detailsPath
 
   return (
     <section id="overview" className="section overview">
@@ -62,15 +65,37 @@ export default function OrganizationOverview() {
             </div>
           </dl>
         </div>
-        <aside className="project-index" aria-labelledby="project-index-title">
+        <aside className="project-index project-showcase" aria-labelledby="project-index-title">
           <div className="project-index-header">
             <div>
-              <p>Project index</p>
-              <h2 id="project-index-title">Current repositories</h2>
+              <p>{featuredRepo ? 'Featured project' : 'Project index'}</p>
+              <h2 id="project-index-title">{featuredRepo?.name ?? 'Current repositories'}</h2>
             </div>
             <span>{repos.length}</span>
           </div>
-          <ul className="project-index-list">
+          {featuredRepo && featuredPath && (
+            <Link to={featuredPath} className="project-preview">
+              <div className="project-preview-browser" aria-hidden="true">
+                <span className="project-preview-dot" />
+                <span className="project-preview-dot" />
+                <span className="project-preview-dot" />
+              </div>
+              <SafeImage
+                className="project-preview-image"
+                src={featuredProject.image}
+                alt={featuredProject.imageAlt}
+                fallbackLabel={featuredRepo.name}
+                width={576}
+                height={1166}
+                loading="eager"
+                decoding="async"
+              />
+              <span className="project-preview-cta">
+                View {featuredRepo.name} <span aria-hidden="true">→</span>
+              </span>
+            </Link>
+          )}
+          <ul className="project-index-list project-index-list-compact">
             {repos.map((repo) => (
               <li key={repo.name}>
                 <ProjectIndexLink repo={repo} />

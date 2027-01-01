@@ -12,6 +12,21 @@ import '../repo001.css'
 import '../carousel.css'
 
 const sections = repo001Content.sections
+const faqs = [
+  { question: 'What is MLBB Plus?', answer: repo001Meta.description },
+  {
+    question: 'Is MLBB Plus affiliated with Moonton?',
+    answer: 'No. MLBB Plus is a fan-made project and is not affiliated with or endorsed by Moonton.',
+  },
+  {
+    question: 'Where can I find the source code?',
+    answer: 'Use the View on GitHub button to open the repository and its documentation.',
+  },
+  {
+    question: 'How current is the reference data?',
+    answer: `The showcase uses a bundled snapshot aligned to patch ${repo001Meta.patch.version}, rather than live game data.`,
+  },
+]
 
 export default function Repo001Page() {
   const [activePreview, setActivePreview] = useState<PreviewTab>('home')
@@ -65,7 +80,7 @@ export default function Repo001Page() {
           <p className="overview-tag">Inside the app</p>
           <h2 className="section-title">{sections.featuresTitle}</h2>
           <p className="section-subtitle">{sections.featuresSubtitle}</p>
-          <ul className="feature-grid">
+          <ol className="feature-grid workflow-grid">
             {repo001Features.map((feature, index) => (
               <li key={feature.tab} className="feature-card">
                 <SafeImage
@@ -89,7 +104,7 @@ export default function Repo001Page() {
                 </button>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
@@ -164,6 +179,20 @@ export default function Repo001Page() {
           </div>
           <div className="tech-tags" aria-label="Technology stack">
             {sections.techStack.map((tech) => <span key={tech}>{tech}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section faq-showcase" aria-labelledby="repo-faq-title">
+        <div className="container faq-container">
+          <p className="overview-tag">Good to know</p>
+          <h2 id="repo-faq-title" className="section-title">Frequently asked questions</h2>
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <DetailDisclosure key={faq.question} title={faq.question}>
+                <p>{faq.answer}</p>
+              </DetailDisclosure>
+            ))}
           </div>
         </div>
       </section>
