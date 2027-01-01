@@ -15,6 +15,7 @@ const { repoCdnMeta, repoCdnSkills, repoCdnCategories } = await server.ssrLoadMo
 const { repos } = await server.ssrLoadModule('/src/data/repos.ts')
 const { getSafeImageSource } = await server.ssrLoadModule('/src/utils/image.ts')
 const { default: App } = await server.ssrLoadModule('/src/App.tsx')
+const { default: ImageCarousel } = await server.ssrLoadModule('/src/components/repo001/ImageCarousel.tsx')
 const { MemoryRouter } = await server.ssrLoadModule('/tests/router.ts')
 
 after(async () => {
@@ -54,6 +55,24 @@ test('image fallback preserves valid sources and creates a fallback on failure',
   assert.notEqual(fallback, source)
 })
 
+test('image carousel renders empty and populated accessible states', () => {
+  const emptyHtml = renderToString(React.createElement(ImageCarousel, { slides: [] }))
+  assert.match(emptyHtml, /Screenshots coming soon/)
+
+  const html = renderToString(React.createElement(ImageCarousel, {
+    slides: [
+      { src: 'repo-001/carousel/hero-explorer.png', alt: 'Hero Explorer', caption: 'Hero Explorer' },
+      { src: 'repo-001/carousel/floating-guide.webp', alt: 'Floating Guide', caption: 'Floating Guide' },
+    ],
+  }))
+  assert.match(html, /aria-roledescription="carousel"/)
+  assert.match(html, /Previous screenshot/)
+  assert.match(html, /Next screenshot/)
+  assert.match(html, /1 \/ 2/)
+  assert.match(html, /Hero Explorer/)
+  assert.match(html, /Go to screenshot 2/)
+})
+
 test('home route renders the organization overview and repository showcase', () => {
   const html = renderToString(
     React.createElement(MemoryRouter, { initialEntries: ['/'] }, React.createElement(App)),
@@ -90,6 +109,7 @@ test('repo.001 route renders the showcase and uses shared metadata', () => {
   )
   assert.ok(html.includes(repo001Meta.title))
   assert.match(html, /Interactive app preview/)
+  assert.match(html, /Screenshots coming soon/)
   assert.match(html, /Guide display mode/)
   assert.ok(html.includes(String(repo001Meta.heroCount)))
   assert.ok(html.includes(repo001Meta.patch.version))

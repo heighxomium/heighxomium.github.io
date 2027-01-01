@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import AppPreview from '../components/repo001/AppPreview'
 import GuideWidget from '../components/repo001/GuideWidget'
+import ImageCarousel from '../components/repo001/ImageCarousel'
 import { repo001Meta, type PreviewTab } from '../data/repo001'
+import { repo001CarouselSlides } from '../data/repo001Carousel'
 import { repo001Content, repo001Features } from '../data/repo001Content'
 import '../repo001.css'
+import '../carousel.css'
 
 const sections = repo001Content.sections
 
@@ -52,6 +55,8 @@ export default function Repo001Page() {
           <AppPreview activeTab={activePreview} onTabChange={setActivePreview} />
         </div>
       </section>
+
+      <ImageCarousel slides={repo001CarouselSlides} />
 
       <section id="features" className="section repo-features">
         <div className="container">

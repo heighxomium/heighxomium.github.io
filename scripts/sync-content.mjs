@@ -57,6 +57,36 @@ const repo001Meta = {
 }
 write('src/data/repo001Meta.ts', `export const repo001Meta = ${JSON.stringify(repo001Meta, null, 2)} as const\n`)
 
+const carouselRoot = path.join(root, 'public/repo-001/carousel')
+const carouselExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'])
+const carouselFiles = fs.existsSync(carouselRoot)
+  ? fs.readdirSync(carouselRoot, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && carouselExtensions.has(path.extname(entry.name).toLowerCase()))
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b))
+  : []
+const carouselSlides = carouselFiles.map((file) => {
+  const label = file
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const caption = label.replace(/\b\w/g, (character) => character.toUpperCase()) || 'In-game screenshot'
+  return {
+    src: `repo-001/carousel/${encodeURIComponent(file)}`,
+    alt: caption,
+    caption,
+  }
+})
+write('src/data/repo001Carousel.ts', `export interface Repo001CarouselSlide {
+  src: string
+  alt: string
+  caption: string
+}
+
+export const repo001CarouselSlides: Repo001CarouselSlide[] = ${JSON.stringify(carouselSlides, null, 2)}
+`)
+
 const categoryBySlug = {
   'agent-editing-discipline': 'Delivery & Operations',
   'allowlist-aware-web-access': 'Security & Privacy',
@@ -230,4 +260,4 @@ export const repoCdnSkills: CdnSkill[] = ${JSON.stringify(skills, null, 2)}
 export const repoCdnMeta = ${JSON.stringify(repoCdnMeta, null, 2)} as const
 `
 write('src/data/repoCdn.ts', content)
-console.log(`Synced ${repo001Meta.heroCount} heroes, ${repo001Meta.activeItemCount} active items, ${skills.length} skills, and ${releases.length} release(s)`)
+console.log(`Synced ${repo001Meta.heroCount} heroes, ${repo001Meta.activeItemCount} active items, ${skills.length} skills, ${releases.length} release(s), and ${carouselSlides.length} screenshot(s)`)
