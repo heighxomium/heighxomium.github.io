@@ -7,7 +7,6 @@ import { RepoCarousel } from '@/components/RepoCarousel'
 import { GuideWidget } from '@/components/GuideWidget'
 import { Faq } from '@/components/Faq'
 import { SpotlightCard } from '@/components/velora/spotlight-card'
-import SafeImage from '@/components/SafeImage'
 
 export const metadata: Metadata = {
   title: repo001Meta.title,
@@ -48,10 +47,14 @@ export default function Repo001Page() {
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {repo001Features.map((feature, index) => (
               <li key={feature.tab}>
-                <SpotlightCard className="h-full">
-                  <div className="p-6">
-                    <SafeImage src={feature.image} alt={feature.imageAlt} fallbackLabel={feature.title} loading="lazy" decoding="async" className="h-56 w-full rounded-xl border bg-muted object-contain" />
-                    <div className="mt-6 flex items-center gap-3">
+                <SpotlightCard
+                  className="h-full bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(to top, color-mix(in oklab, var(--card) 96%, transparent) 0%, color-mix(in oklab, var(--card) 88%, transparent) 45%, color-mix(in oklab, var(--card) 35%, transparent) 100%), url("/${feature.image}")`,
+                  }}
+                >
+                  <div className="flex min-h-[32rem] flex-col justify-end p-6">
+                    <div className="flex items-center gap-3">
                       <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">0{index + 1}</span>
                       <h3 className="text-xl font-semibold tracking-tight">{feature.title}</h3>
                     </div>

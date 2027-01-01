@@ -27,6 +27,10 @@ test('production export contains hashed assets and both repository routes', (con
   assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
   assert.doesNotMatch(repo001, /Explore the source|See the app, datasets/)
   assert.match(repo001, /Hero explorer/)
+  for (const image of ['heroes', 'items', 'patch', 'game-draft']) {
+    assert.match(repo001, new RegExp(`background-image:[^>]*repo-001/carousel/${image}\.jpg`))
+  }
+  assert.doesNotMatch(repo001, /<img[^>]+repo-001\/carousel\/(?:heroes|items|patch|game-draft)\.jpg/)
 
   const repoCdn = read('out/repos/repo.cdn/index.html')
   assert.match(repoCdn, /Full repository structure/)
