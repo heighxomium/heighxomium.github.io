@@ -34,6 +34,7 @@ test('production export contains hashed assets and both repository routes', (con
   assert.match(repo001, /data-slot="image-slider"/)
   assert.doesNotMatch(repo001, /Select a screen|id="app-preview"/)
   assert.doesNotMatch(repo001, /Explore the source|See the app, datasets/)
+  assert.doesNotMatch(repo001, /Floating guide overlay|Guidance without leaving the game|id="guide-role"/)
   assert.match(repo001, /Hero explorer/)
   assert.match(repo001, /About MLBB Plus/)
   assert.match(repo001, /Use left and right arrow keys to change screenshots/)
