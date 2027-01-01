@@ -10,7 +10,6 @@ import { BrowserMockup } from '@/components/velora/browser-mockup'
 import { GridPattern } from '@/components/velora/grid-pattern'
 import { RepoShowcase } from '@/components/RepoShowcase'
 import { OrganizationValues } from '@/components/OrganizationValues'
-import { CtaBand } from '@/components/CtaBand'
 import SafeImage from '@/components/SafeImage'
 
 export default function HomePage() {
@@ -50,7 +49,6 @@ export default function HomePage() {
       </section>
       <RepoShowcase />
       <OrganizationValues />
-      <CtaBand title="Find your next open source project." description="Browse the organization’s public projects and open their showcases or source repositories." href="#repositories" action="Browse repositories" />
     </>
   )
 }

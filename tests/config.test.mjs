@@ -18,6 +18,7 @@ test('the rewrite uses Velora and removes the previous router and carousel stack
   const packageJson = read('package.json')
   assert.match(home, /AuroraBackground/)
   assert.match(home, /AnimatedGradientText/)
+  assert.doesNotMatch(home, /Find your next open source project/)
   assert.match(carousel, /ImageSlider/)
   assert.match(carousel, /autoplay=\{false\}/)
   assert.ok(!packageJson.includes('react-router'))
