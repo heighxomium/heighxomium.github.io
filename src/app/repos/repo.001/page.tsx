@@ -35,7 +35,6 @@ export default function Repo001Page() {
         secondaryHref="#features"
         secondaryLabel="Explore features"
       />
-      <RepoCarousel />
       <section id="features" className="scroll-mt-24 px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <p className="text-sm font-medium text-primary">Inside the app</p>
@@ -66,6 +65,7 @@ export default function Repo001Page() {
           </ul>
         </div>
       </section>
+      <RepoCarousel />
       <section className="px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
