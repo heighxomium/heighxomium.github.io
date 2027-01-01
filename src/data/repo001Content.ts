@@ -6,9 +6,7 @@ export interface Repo001Feature {
   title: string
   description: string
   points: string[]
-  previewLabel: string
   image: string
-  imageAlt: string
 }
 
 export const repo001Features: Repo001Feature[] = [
@@ -17,68 +15,32 @@ export const repo001Features: Repo001Feature[] = [
     title: 'Hero explorer',
     description: 'Find the right hero and understand the numbers behind the pick.',
     points: ['Search, filters, sorting and grid/list layouts', 'Win, pick and ban rates with trend context', 'Skills, builds, matchups and Academy data'],
-    previewLabel: 'Preview Heroes',
     image: 'repo-001/carousel/heroes.jpg',
-    imageAlt: 'Hero Explorer screenshot showing hero portraits, tiers, builds, and matchups',
   },
   {
     tab: 'items',
     title: 'Item reference',
     description: 'Go from a shop item to its recipe, usage and hero links.',
     points: ['Category filters and price sorting', 'Build paths and measured build usage', 'Stats, passives and synergy links'],
-    previewLabel: 'Preview Items',
     image: 'repo-001/carousel/items.jpg',
-    imageAlt: 'Item Explorer screenshot showing item icons, prices, and build usage',
   },
   {
     tab: 'patch',
     title: 'Patch notes',
     description: 'Keep the reference library aligned with the current game patch.',
     points: ['Original and Advanced Server views', 'At-a-glance jumps and direct-change spotlights', 'Hero, item, battlefield and system notes'],
-    previewLabel: 'Preview Patch',
     image: 'repo-001/carousel/patch.jpg',
-    imageAlt: 'Patch Notes screenshot showing the Popol and Kupa revamp and hero changes',
   },
   {
     tab: 'guide',
     title: 'Floating guide',
     description: 'Keep timely guidance within reach without leaving the game.',
     points: ['Full, Simplified and Mini display modes', 'Objective timers, step plans and spell cooldowns', `Role-aware guides for ${repo001Meta.laneGuideCount} lanes`],
-    previewLabel: 'Preview Guide',
     image: 'repo-001/carousel/game-draft.jpg',
-    imageAlt: 'Floating guide screenshot showing controls over an in-game draft',
   },
 ]
 
 export const repo001Content = {
-  home: {
-    title: `Explore ${repo001Meta.title}`,
-    cards: [
-      { value: repo001Meta.heroCount, label: 'Heroes', description: 'Stats, builds & matchups' },
-      { value: repo001Meta.activeItemCount, label: 'Items', description: 'Build paths & usage' },
-      { value: repo001Meta.patch.version, label: 'Patch', description: 'Notes & highlights' },
-      { value: repo001Meta.knowledgeBaseCount, label: 'Knowledge Base', description: 'Plain-language guides' },
-    ],
-    launchContext: 'Ready — Roam',
-    launchLabel: 'Launch Widget',
-  },
-  heroesPreview: {
-    search: 'Search heroes by name or role',
-    sort: 'Recommended',
-    layout: 'Grid / List',
-  },
-  itemsPreview: {
-    search: 'Search items by name or category',
-    category: 'All categories',
-    sort: 'Price',
-  },
-  patchPreview: {
-    items: [
-      { title: 'Heroes', description: 'Balance and revamp highlights' },
-      { title: 'Items', description: 'Equipment and build changes' },
-      { title: 'Battlefield', description: 'Mechanics and system notes' },
-    ],
-  },
   guide: {
     roleLabel: 'ROAM GUIDE',
     plan: 'Initiator',
@@ -116,6 +78,7 @@ export const repo001Content = {
     referenceTitle: 'Data you can act on',
     heroPanel: {
       title: 'Hero details',
+      stat: `${repo001Meta.heroCount} heroes`,
       description: 'Progressive disclosure keeps the summary clear and the detail on demand.',
       tabs: [
         { title: 'Overview', description: 'Skills, lore, combos and skill priority' },
@@ -126,6 +89,7 @@ export const repo001Content = {
     },
     itemPanel: {
       title: 'Item details',
+      stat: `${repo001Meta.activeItemCount} active items`,
       description: 'Follow an item from its stats and recipe to real hero usage.',
       tabs: [
         { title: 'Overview', description: 'Stats, passive, active and related items' },

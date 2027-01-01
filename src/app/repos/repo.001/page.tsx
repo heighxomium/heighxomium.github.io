@@ -89,7 +89,7 @@ export default function Repo001Page() {
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {[sections.heroPanel, sections.itemPanel].map((panel) => (
               <SpotlightCard key={panel.title} className="p-6">
-                <div className="flex items-center justify-between gap-4"><h3 className="text-xl font-semibold tracking-tight">{panel.title}</h3><span className="text-xs text-primary">{panel.title === 'Hero details' ? `${repo001Meta.heroCount} heroes` : `${repo001Meta.activeItemCount} active items`}</span></div>
+                <div className="flex items-center justify-between gap-4"><h3 className="text-xl font-semibold tracking-tight">{panel.title}</h3><span className="text-xs text-primary">{panel.stat}</span></div>
                 <p className="mt-3 text-sm text-muted-foreground">{panel.description}</p>
                 <details className="group mt-6 rounded-xl border">
                   <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 text-sm font-medium text-primary">Explore {panel.title.toLowerCase()}<span aria-hidden className="transition-transform group-open:rotate-45">+</span></summary>
