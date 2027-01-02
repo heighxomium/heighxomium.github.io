@@ -99,7 +99,7 @@ export function ExpandableCard({
         aria-controls={open ? `dialog-${id}` : undefined}
         data-slot="expandable-card"
         className={cn(
-          "flex w-full max-w-sm cursor-pointer flex-col gap-3 rounded-2xl border bg-card p-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "flex w-full max-w-sm cursor-pointer flex-col gap-3 rounded-2xl border bg-card p-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring contrast-more:border-border",
           className
         )}
       >
@@ -146,7 +146,7 @@ export function ExpandableCard({
               aria-modal="true"
               aria-labelledby={`title-${id}`}
               tabIndex={-1}
-              className="relative flex w-full max-w-lg flex-col gap-4 rounded-2xl border bg-card p-6 shadow-2xl outline-none"
+              className="relative flex w-full max-w-lg flex-col gap-4 rounded-2xl border bg-card p-6 shadow-2xl outline-none contrast-more:border-border"
             >
               {media && (
                 <motion.div

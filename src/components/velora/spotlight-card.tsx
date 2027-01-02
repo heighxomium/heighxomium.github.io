@@ -36,7 +36,7 @@ export function SpotlightCard({
       data-slot="spotlight-card"
       onMouseMove={handleMouseMove}
       className={cn(
-        "group/spotlight relative overflow-hidden rounded-2xl border bg-card",
+        "group/spotlight relative overflow-hidden rounded-2xl border bg-card contrast-more:border-border",
         className
       )}
       style={

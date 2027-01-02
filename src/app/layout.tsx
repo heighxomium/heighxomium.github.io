@@ -29,9 +29,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg focus:outline-none focus:outline-2 focus:outline-offset-2">
+            Skip to content
+          </a>
           <ScrollProgress />
           <SiteHeader />
-          <main>{children}</main>
+          <main id="content">{children}</main>
           <SiteFooter />
         </ThemeProvider>
       </body>
