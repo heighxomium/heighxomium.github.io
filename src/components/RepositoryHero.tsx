@@ -20,7 +20,7 @@ interface RepositoryHeroProps {
 
 export function RepositoryHero({ eyebrow, title, description, stats, secondaryHref, secondaryLabel, tertiaryHref, tertiaryLabel, children }: RepositoryHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pb-28 sm:pt-40">
+    <section className="relative isolate overflow-hidden px-6 pb-20 pt-32 sm:pb-28 sm:pt-40 contrast-more:border-border">
       <AuroraBackground intensity="subtle" />
       <GridPattern width={48} height={48} aria-hidden className="fill-transparent stroke-border/60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
       <div className={`relative mx-auto grid max-w-7xl items-center gap-14 ${children ? 'lg:grid-cols-2 lg:gap-20' : 'lg:grid-cols-1'}`}>

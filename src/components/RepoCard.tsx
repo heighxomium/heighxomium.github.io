@@ -12,7 +12,7 @@ export function RepoCard({ repo }: { repo: Repo }) {
     <ExpandableCard
       title={repo.name}
       subtitle={repo.description}
-      className="h-full border-border/70 bg-card/80"
+      className="h-full border-border/70 bg-card/80 contrast-more:border-border"
       backgroundImage={repo.backgroundImage}
       media={
         <div className="flex items-center justify-between gap-3 rounded-xl border bg-muted/40 p-4">

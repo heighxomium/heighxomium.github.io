@@ -93,7 +93,7 @@ export function ResizableNavbar({
       onFocus={inMenu ? undefined : show}
       onClick={() => setMenuOpen(false)}
       className={cn(
-        "relative block rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-foreground",
+        "relative block rounded-full px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:text-foreground",
         inMenu && "rounded-xl px-4 py-2.5 text-base hover:bg-muted"
       )}
     >
@@ -158,7 +158,7 @@ export function ResizableNavbar({
           aria-expanded={menuOpen}
           aria-controls={menuOpen ? `${id}-menu` : undefined}
           onClick={() => setMenuOpen((open) => !open)}
-          className="group/menu ml-auto grid size-9 cursor-pointer place-items-center rounded-full transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring @3xl/navbar:hidden"
+          className="group/menu ml-auto grid size-9 cursor-pointer place-items-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @3xl/navbar:hidden"
         >
           <span aria-hidden className="relative block h-3 w-4">
             <span className="absolute top-0 left-0 h-0.5 w-4 rounded-full bg-foreground transition-transform duration-200 group-aria-expanded/menu:translate-y-[5px] group-aria-expanded/menu:rotate-45 motion-reduce:transition-none" />

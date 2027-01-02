@@ -15,10 +15,10 @@ export function CtaBand({ title, description, href, action }: CtaBandProps) {
   const link = <Link href={href}>{action} <ArrowRightIcon aria-hidden /></Link>
 
   return (
-    <section className="relative isolate overflow-hidden px-6 py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden px-6 py-20 sm:py-24 contrast-more:border-border">
       <AuroraBackground intensity="subtle" />
       <Particles quantity={24} />
-      <div className="relative mx-auto flex max-w-5xl flex-col gap-8 rounded-3xl border bg-card/75 p-8 shadow-xl backdrop-blur sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+      <div className="relative mx-auto flex max-w-5xl flex-col gap-8 rounded-3xl border bg-card/75 p-8 shadow-xl backdrop-blur sm:p-12 lg:flex-row lg:items-center lg:justify-between contrast-more:border-border">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
           <p className="mt-4 max-w-xl text-muted-foreground">{description}</p>
