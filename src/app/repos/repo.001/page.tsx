@@ -98,7 +98,7 @@ export default function Repo001Page() {
             ))}
           </div>
           <div className="mt-5 grid gap-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 sm:grid-cols-2">
-            <div><span className="text-xs font-medium uppercase tracking-wide text-amber-600 dark:text-amber-400">{sections.provenanceLabel}</span><h3 className="mt-2 text-xl font-semibold">Patch {repo001Meta.patch.version}</h3><p className="mt-2 text-sm text-muted-foreground">{repo001Meta.patch.title} · {repo001Meta.patch.server} · {repo001Meta.patch.season}</p></div>
+            <div><span className="text-xs font-medium uppercase tracking-wide text-amber-700 dark:text-amber-300">{sections.provenanceLabel}</span><h3 className="mt-2 text-xl font-semibold">Patch {repo001Meta.patch.version}</h3><p className="mt-2 text-sm text-muted-foreground">{repo001Meta.patch.title} · {repo001Meta.patch.server} · {repo001Meta.patch.season}</p></div>
             <p className="self-center text-sm leading-relaxed text-muted-foreground">{sections.accessNote}</p>
           </div>
         </div>

@@ -7,9 +7,9 @@ import { BlurFade } from '@/components/velora/blur-fade'
 import { AnimatedGradientText } from '@/components/velora/animated-gradient-text'
 import { RepoShowcase } from '@/components/RepoShowcase'
 import { OrganizationValues } from '@/components/OrganizationValues'
-import { CtaBand } from '@/components/CtaBand'
-import { Faq } from '@/components/Faq'
+import { RepoCarousel } from '@/components/RepoCarousel'
 import { CdnSkills } from '@/components/CdnSkills'
+import { Faq } from '@/components/Faq'
 
 const faqs = [
   {
@@ -45,15 +45,10 @@ export default function HomePage() {
               <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Public projects</dt><dd className="mt-1 text-2xl font-semibold">{repos.length}</dd></div>
               <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Focus</dt><dd className="mt-1 text-sm font-semibold">{organization.focus}</dd></div>
             </dl>
-            <CtaBand
-              title={organization.cta.title}
-              description={organization.cta.description}
-              href="/#repositories"
-              action={organization.cta.primaryAction}
-            />
           </div>
         </div>
       </section>
+      <RepoCarousel />
       <RepoShowcase />
       <OrganizationValues />
       <CdnSkills />
